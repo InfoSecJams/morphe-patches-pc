@@ -1,42 +1,15 @@
 package app.template.patches.pocketcasts.wear
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.fieldAccess
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// Verified against Pocket Casts Wear OS app (aligned with smartphone app v8.20).
-// The Wear app shares the same core membership/subscription logic with the
-// smartphone version, so this patch mirrors the fingerprints from the
-// smartphone version.
+// Verified against Pocket Casts Wear OS 8.26w (versionCode 109472).
+// As of 8.26w the old Membership status enum ("Paid"/"Unsigned"/"Free"/
+// "Unknown") no longer exists — feature gating is done exclusively through
+// Membership.hasFeature() and the SubscriptionStatusResponse -> Membership
+// mapper, so this patch no longer touches a status method.
 
 private const val SUBSCRIPTION_TIER = "Lau/com/shiftyjelly/pocketcasts/payment/SubscriptionTier;"
-
-// Membership.<obfuscated method>()<obfuscated enum type> — computes a coarse
-// "Paid"/"Unsigned"/"Free"/"Unknown" status from the account's Subscription.
-// The method name and return type are obfuscated and change every build, but
-// the method body directly compares the current SubscriptionTier against
-// SubscriptionTier.Platron and SubscriptionTier.Plus — these two field reads
-// anchor the match instead of any obfuscated name.
-val MembershipStatusFingerprint = Fingerprint(
-    definingClass = "Lau/com/shiftyjelly/pocketcasts/models/type/Membership;",
-    parameters = emptyList(),
-    filters = listOf(
-        fieldAccess(definingClass = SUBSCRIPTION_TIER, name = "Plus", type = SUBSCRIPTION_TIER),
-        fieldAccess(definingClass = SUBSCRIPTION_TIER, name = "Patron", type = SUBSCRIPTION_TIER),
-    ),
-)
-
-// Locates whichever enum constant class currently represents the "Paid"
-// membership status, by the one thing about it that never changes: its
-// Kotlin enum constant name, passed as a string literal to
-// Enum.<init>(String, int) in its own generated constructor.
-val PaidMembershipTierConstructorFingerprint = Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
-    name = "<init>",
-    returnType = "V",
-    parameters = emptyList(),
-    strings = listOf("Paid"),
-)
 
 // Membership.<obfuscated method>(<obfuscated param>)Z — checks whether a
 // specific feature is included in the account's membership. Deliberately
@@ -90,10 +63,11 @@ val SubscriptionPlatformEnumFingerprint = Fingerprint(
 )
 
 // The mapper that turns a server SubscriptionStatusResponse into a local
-// Membership. Deliberately does not match on `definingClass`: this is a
-// Kotlin compiler-generated top-level-function holder class with no stable
-// name. The method name ("M") plus the fully-qualified, non-obfuscated
-// return/parameter types are already unique across the whole app.
+// Membership. Deliberately does not match on `definingClass` or method name:
+// this is a Kotlin compiler-generated top-level-function holder class whose
+// names are obfuscated and change every build. The access flags plus the
+// fully-qualified, non-obfuscated return/parameter types are unique across
+// the whole app (verified on 8.26w: exactly one match).
 val SubscriptionStatusMapperFingerprint = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "Lau/com/shiftyjelly/pocketcasts/models/type/Membership;",
