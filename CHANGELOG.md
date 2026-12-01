@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.1.0...v1.2.0) (2026-12-01)
+
+### ✨ New Features
+
+* support Pocket Casts 8.26 ([9751dd9](https://github.com/InfoSecJams/morphe-patches-pc/commit/9751dd9985324972713e9acb19a3be8a76d9091d))
+
 ## [1.1.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.3...v1.1.0) (2026-12-01)
 
 ### ✨ New Features

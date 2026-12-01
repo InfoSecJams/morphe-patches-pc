@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **319 patches** across **228 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **319 patches** across **228 apps** · back to [README](README.md)
 
 ---
 
@@ -1588,7 +1588,7 @@
 
 ## Pocket Casts (au.com.shiftyjelly.pocketcasts)
 
-**Supported versions:** `8.16`
+**Supported versions:** `8.26`
 
 | Patch | Details |
 |---|---|

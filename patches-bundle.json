@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T09:50:45",
-  "description": "## [1.1.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.3...v1.1.0) (2026-12-01)\n\n### ✨ New Features\n\n* add Pocket Casts Wear OS Unlock Patron patch ([5e3330c](https://github.com/InfoSecJams/morphe-patches-pc/commit/5e3330c4c959bf1484b0f640b4e247015a130245))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-01T10:01:10",
+  "description": "## [1.2.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.1.0...v1.2.0) (2026-12-01)\n\n### ✨ New Features\n\n* support Pocket Casts 8.26 ([9751dd9](https://github.com/InfoSecJams/morphe-patches-pc/commit/9751dd9985324972713e9acb19a3be8a76d9091d))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
