@@ -1,3 +1,9 @@
+## [1.3.11](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.10...v1.3.11) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** restore StartupLauncher.launch(), kill paywall dialog via LicenseActivity.onStart ([17b6867](https://github.com/InfoSecJams/morphe-patches-pc/commit/17b68677ca6c706d366f389ef615267f359d912a))
+
 ## [1.3.10](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.9...v1.3.10) (2026-12-01)
 
 ### 🐛 Bug Fixes
