@@ -97,20 +97,27 @@ val aviatePremiumPatch = rawResourcePatch(
 }
 
 // ===== Aviate 1.6.1 (versionCode=231, HBC v98, 10,952,344 bytes) =====
-// Six sites, 158 bytes changed in total. See AviatePremiumPatch_161.kt for the
+// Ten sites. See AviatePremiumPatch_161.kt for the
 // full per-site rationale; kept inline here because hermesPatch only accepts
 // inline pattern sets.
 // The subscription refresh callback (fn #17772) is intentionally NOT patched:
 // it returns a boolean the startup gate uses as "saved session verified";
 // no-op'ing it broke existing-account login ("Aviate couldn't verify your
 // saved session right now.") and froze the welcome-screen buttons.
+// Instead the hydration output itself (fn #8054, sites H/I/J) and the context
+// hasFeatureAccess closure (fn #25281, site K) are patched, so the server's
+// "free" snapshot can never put the UI back behind the paywall.
 private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     hasFeatureFlag_161,
     isFeatureGated_161,
     isGrandfatheredFeature_161,
     isProUser_161,
     effectiveNativeAccess_161,
-    deriveNativeSubscriptionActive_161
+    deriveNativeSubscriptionActive_161,
+    hydrateIsPro_161,
+    hydrateIsGrandfathered_161,
+    hydrateIsEnterprise_161,
+    contextHasFeatureAccess_161
 )
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====

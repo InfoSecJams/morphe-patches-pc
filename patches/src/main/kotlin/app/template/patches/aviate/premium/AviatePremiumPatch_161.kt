@@ -80,3 +80,49 @@ val effectiveNativeAccess_161 =
 val deriveNativeSubscriptionActive_161 =
     "89 02 01 45 01 02 00 19 B6 B0 09 01 45 01 02 01 B7 A2 B0 0F 01 45 02 02 02 97 B4 94 00 19 01 02 00 76 01" to
     "95 00 76 00 89 02 01 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
+
+// H/I/J. hydrateSubscriptionData (fn #8054 @0x5FB4FB) snapshot path: the three
+//    GetById loads that copy the SERVER entitlement fields into the React state
+//    object are forced to true, so the hydrated state itself is Pro:
+//      H  +0xC7  GetById r8, r6, 'activeWhenVerified' -> PutOwnBySlotIdx slot 1 (isPro)
+//      I  +0xD1  GetById r8, r6, 'grandfathered'      -> PutOwnBySlotIdx slot 2 (isGrandfathered)
+//      J  +0xDB  GetById r8, r6, 'enterprise'         -> PutOwnBySlotIdx slot 3 (isEnterprise)
+//    Without these, screens that read the RAW state (isPro / isGrandfathered /
+//    isEnterprise straight off useSubscription(), not via hasFeatureAccess)
+//    still see false and show the "Upgrade to Pro" sheet.
+//    Each GetById is SIX bytes in HBC v98 (0x45 = opcode, Reg8 dst, Reg8 obj,
+//    UInt8 propIdx, UInt16 stringId LE) and is replaced by the equally long
+//    "LoadConstTrue r8; Mov r8, r8; AsyncBreakCheck" (0x95 08 / 0x10 08 08 /
+//    0x7E, a benign 1-byte poll) - instruction-aligned, no dead-code padding.
+//    The trailing stringId high byte (B6/A2/B4) is part of the pattern.
+//    Patterns include preceding bytes for uniqueness (each occurs exactly once
+//    in the bundle); I/J use only 4 context bytes because a 6-byte window would
+//    overlap the previously replaced H region (hermesPatch applies
+//    replacements sequentially).
+//    HBC v98: 0x10 Reg8,Reg8 = Mov.
+val hydrateIsPro_161 =
+    "00 00 75 60 06 00 45 08 06 06 19 B6" to
+    "00 00 75 60 06 00 95 08 10 08 08 7E"
+
+val hydrateIsGrandfathered_161 =
+    "52 04 08 01 45 08 06 07 B7 A2" to
+    "52 04 08 01 95 08 10 08 08 7E"
+
+val hydrateIsEnterprise_161 =
+    "52 04 08 02 45 08 06 08 97 B4" to
+    "52 04 08 02 95 08 10 08 08 7E"
+
+// K. SubscriptionContext hasFeatureAccess closure (fn #25281 @0x85E7FE, 75
+//    bytes, created by closure factory #17777): reads isEnterprise / isPro /
+//    isGrandfathered from the context ENVIRONMENT (the React state object) and
+//    ORs them. Even with H/I/J in place this is patched too so every gate
+//    routed through the context (e.g. the ProUpgradeSheet / layover-map
+//    destination resolver) returns true regardless of state timing.
+//    First 7 bytes (GetParentEnvironment r1, 0; LoadFromEnvironment r2, r1, 0)
+//    become "LoadConstTrue r0; Ret r0" padded with LoadConstFalse r0 +
+//    AsyncBreakCheck so the replacement ends exactly on the original
+//    instruction boundary at offset 7; the rest is dead code kept verbatim so
+//    the body stays instruction-aligned. 16-byte prefix is unique in the bundle.
+val contextHasFeatureAccess_161 =
+    "34 01 00 3B 02 01 00 45 01 02 00 0B 91 B0 09 01" to
+    "95 00 76 00 96 00 7E 45 01 02 00 0B 91 B0 09 01"
