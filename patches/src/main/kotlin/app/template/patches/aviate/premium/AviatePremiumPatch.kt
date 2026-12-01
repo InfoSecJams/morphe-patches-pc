@@ -97,14 +97,17 @@ val aviatePremiumPatch = rawResourcePatch(
 }
 
 // ===== Aviate 1.6.1 (versionCode=231, HBC v98, 10,952,344 bytes) =====
-// Seven sites, 26 bytes changed in total. See AviatePremiumPatch_161.kt for the
+// Six sites, 158 bytes changed in total. See AviatePremiumPatch_161.kt for the
 // full per-site rationale; kept inline here because hermesPatch only accepts
 // inline pattern sets.
+// The subscription refresh callback (fn #17772) is intentionally NOT patched:
+// it returns a boolean the startup gate uses as "saved session verified";
+// no-op'ing it broke existing-account login ("Aviate couldn't verify your
+// saved session right now.") and froze the welcome-screen buttons.
 private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     hasFeatureFlag_161,
     isFeatureGated_161,
     isGrandfatheredFeature_161,
-    refreshCallbackNoop_161,
     isProUser_161,
     effectiveNativeAccess_161,
     deriveNativeSubscriptionActive_161
