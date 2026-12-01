@@ -97,7 +97,7 @@ val aviatePremiumPatch = rawResourcePatch(
 }
 
 // ===== Aviate 1.6.1 (versionCode=231, HBC v98, 10,952,344 bytes) =====
-// Ten sites. See AviatePremiumPatch_161.kt for the
+// Eleven sites. See AviatePremiumPatch_161.kt for the
 // full per-site rationale; kept inline here because hermesPatch only accepts
 // inline pattern sets.
 // The subscription refresh callback (fn #17772) is intentionally NOT patched:
@@ -107,8 +107,10 @@ val aviatePremiumPatch = rawResourcePatch(
 // Instead the hydration output itself (fn #8054, sites H/I/J) and the context
 // hasFeatureAccess closure (fn #25281, site K) are patched, so the server's
 // "free" snapshot can never put the UI back behind the paywall.
+// The former hasFeatureFlag force-true stub (site A) was removed: it enabled
+// experimental wrappers rendering the broken expressive trip card. Sites L1/L2
+// pin TripCard/SharedTripCard to the stable compact renderer instead.
 private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
-    hasFeatureFlag_161,
     isFeatureGated_161,
     isGrandfatheredFeature_161,
     isProUser_161,
@@ -117,7 +119,9 @@ private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     hydrateIsPro_161,
     hydrateIsGrandfathered_161,
     hydrateIsEnterprise_161,
-    contextHasFeatureAccess_161
+    contextHasFeatureAccess_161,
+    tripCardCompact_161,
+    sharedTripCardCompact_161
 )
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====

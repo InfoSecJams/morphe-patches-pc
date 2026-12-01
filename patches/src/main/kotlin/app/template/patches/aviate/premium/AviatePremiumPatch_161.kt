@@ -25,16 +25,24 @@
  *   0x89 R8,U8 = LoadParam
  *
  * Sites (function table offsets in the 1.6.1 bundle):
- *   A  0x556C8E  fn #8061  hasFeatureAccess       (shared 4-byte stub)
  *   B  0x5FB86F  fn #8063  isFeatureGated         (50 bytes)
  *   C  0x5FB8A1  fn #8064  isGrandfatheredFeature (50 bytes)
  *   E  0x5E314F  fn #7655  isProUser              (AsyncStorage / widget path)
  *   F  0x85E545  fn #25275 effectiveNativeAccess  (selector read by useSubscription)
  *   G  0x5CE10E  fn #6841  deriveNativeSubscriptionActive (35 bytes)
+ *   H/I/J        fn #8054  hydration snapshot fields
+ *   K  0x85E7FE  fn #25281 SubscriptionContext hasFeatureAccess closure
+ *   L1 0x67DB5E  fn #10622 TripCard       -> always TripCardCompact
+ *   L2 0x6806BD  fn #10635 SharedTripCard -> always TripCardCompact
  *
- * Resulting behaviour: isProUser()/hasFeatureAccess()/hasFeatureFlag()/
- * isFeatureGated()/isGrandfatheredFeature()/effectiveNativeAccess()/
- * deriveNativeSubscriptionActive() all return true.
+ * Former site A (hasFeatureAccess/hasFeatureFlag stub @0x556C8E forced true)
+ * was REMOVED: force-enabling every flag switched on experimental wrappers
+ * (broken expressive trip card). Flag behaviour is now stock.
+ *
+ * Resulting behaviour: isProUser()/isFeatureGated()/isGrandfatheredFeature()/
+ * effectiveNativeAccess()/deriveNativeSubscriptionActive() and the hydration
+ * snapshot + context gates all return true; trip cards always render the
+ * stable compact variant.
  *
  * NOTE: the subscription refresh callback (fn #17772 @0x79E59B) is deliberately
  * LEFT UNPATCHED. It is synchronous and returns a boolean that the startup
@@ -45,12 +53,12 @@
  */
 package app.template.patches.aviate.premium
 
-// A. hasFeatureAccess()/hasFeatureFlag() shared stub: false -> true.
-//    Only byte 0 changes (96 -> 95), so the trailing original bytes stay
-//    instruction-aligned.
-val hasFeatureFlag_161 =
-    "96 00 76 00 99 02" to
-    "95 00 76 00 99 02"
+// A (REMOVED): the hasFeatureAccess()/hasFeatureFlag() shared stub
+//    (fn #8060/61/62 @0x556C8E, "96 00 76 00 99 02") is deliberately no longer
+//    forced to true. Forcing EVERY feature flag on also enabled experimental /
+//    half-finished wrappers (e.g. the 'backend.radar_redesign' flag family),
+//    which rendered the broken expressive trip card. Stock flag behaviour is
+//    restored; Pro unlocking is fully covered by sites B-K below.
 
 // B. isFeatureGated(featureId) -> true. Whole 50-byte body required for
 //    uniqueness; rebuilt as LoadConstTrue r0, Ret r0 + LoadConstFalse padding.
@@ -126,3 +134,24 @@ val hydrateIsEnterprise_161 =
 val contextHasFeatureAccess_161 =
     "34 01 00 3B 02 01 00 45 01 02 00 0B 91 B0 09 01" to
     "95 00 76 00 96 00 7E 45 01 02 00 0B 91 B0 09 01"
+
+// L1/L2. TripCard (fn #10622 @0x67DB5E) and SharedTripCard (fn #10635
+//    @0x6806BD): both select the card variant with
+//      GetByIndex r2, r2, 0   ; arr[0] = useMMKVBoolean('compact_cards')[0]
+//      ...
+//      JmpTrue r2 -> TripCardCompact branch
+//    'compact_cards' defaults to unset/falsy, so 1.6.1 ships the EXPERIMENTAL
+//    TripCardExpressive renderer by default - which is the broken/unresponsive
+//    card. Flipping the GetByIndex index operand 0 -> 1 yields the MMKV SETTER
+//    (always truthy), so the JmpTrue is always taken and the proven
+//    TripCardCompact renderer is used unconditionally.
+//    The 45-byte patterns span body offsets 0x30..0x5C and diverge only in the
+//    final jsx GetByIdShort string-id byte (0x77 vs 0x76), making each unique
+//    in the bundle while both contain the target byte at pattern offset 0x0D.
+val tripCardCompact_161 =
+    "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 00 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 77" to
+    "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 01 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 77"
+
+val sharedTripCardCompact_161 =
+    "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 00 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 76" to
+    "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 01 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 76"
