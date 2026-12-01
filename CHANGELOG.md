@@ -1,3 +1,9 @@
+## [1.3.9](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.8...v1.3.9) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** strip PairIP native startup program (StripPairip) ([747cfa0](https://github.com/InfoSecJams/morphe-patches-pc/commit/747cfa0280d9eb9a7f1585ac7cda46999570c06a))
+
 ## [1.3.8](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.7...v1.3.8) (2026-12-01)
 
 ### 🐛 Bug Fixes
