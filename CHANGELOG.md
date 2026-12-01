@@ -1,3 +1,9 @@
+## [1.3.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.3...v1.3.4) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** restore stock feature flags, pin compact trip card renderer ([a22042e](https://github.com/InfoSecJams/morphe-patches-pc/commit/a22042ea0f8e6aeb62259bc9a2d7b3d415621542)), closes [#10622](https://github.com/InfoSecJams/morphe-patches-pc/issues/10622) [#10635](https://github.com/InfoSecJams/morphe-patches-pc/issues/10635)
+
 ## [1.3.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.2...v1.3.3) (2026-12-01)
 
 ### 🐛 Bug Fixes
