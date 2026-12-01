@@ -132,3 +132,42 @@ object HandleErrorFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Lcom/pairip/licensecheck/LicenseCheckException;"),
 )
+
+// ── PairIP startup / integrity fingerprints ───────────────────────────────────
+//
+// The manifest Application class is com.pairip.application.Application (extends
+// MeteoblueApplication). Execution order at cold start:
+//
+//   1. MeteoblueApplication.<clinit>            (runs during super <init>)
+//        └─ StartupLauncher.launch()            ← NATIVE VM startup program
+//             └─ VMRunner.invoke("XoZ9BFDBBsAoaRXr", null)
+//                  └─ libpairipcore executeVM() — the 320 KB VM bytecode in
+//                     assets/XoZ9BFDBBsAoaRXr performs the anti-tamper /
+//                     license check NATIVELY and pops the Play paywall dialog
+//                     BEFORE any Java license code ever runs.
+//   2. Application.attachBaseContext
+//        ├─ SignatureCheck.verifyIntegrity()    ← throws SignatureTamperedException
+//        │                                        on a re-signed APK
+//        └─ LicenseClient.checkLicense()        ← Java-side chain (no-op'd above)
+//
+// Because the native startup program runs FIRST, no-op'ing only the Java
+// LicenseClient chain (v1.3.7 / v1.3.8) did NOT remove the dialog. Both entry
+// points below must be neutralised as well (StripPairip approach).
+//
+object StartupLauncherLaunchFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/StartupLauncher;",
+    name = "launch",
+    returnType = "V",
+    // launch() is public static declared-synchronized; only pin STATIC so the
+    // fingerprint survives ACC_DECLARED_SYNCHRONIZED differences across builds.
+    accessFlags = listOf(AccessFlags.STATIC),
+    parameters = listOf(),
+)
+
+object VerifyIntegrityFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/SignatureCheck;",
+    name = "verifyIntegrity",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Landroid/content/Context;"),
+)
