@@ -158,9 +158,9 @@ object StartupLauncherLaunchFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/StartupLauncher;",
     name = "launch",
     returnType = "V",
-    // launch() is public static declared-synchronized; only pin STATIC so the
-    // fingerprint survives ACC_DECLARED_SYNCHRONIZED differences across builds.
-    accessFlags = listOf(AccessFlags.STATIC),
+    // No accessFlags pin: launch() is "public static declared-synchronized",
+    // and Morphe's flag matching rejects partial flag sets (broke 3.1.9).
+    // Class + name + ()V is already unique.
     parameters = listOf(),
 )
 
