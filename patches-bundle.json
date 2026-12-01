@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T18:54:20",
-  "description": "## [1.3.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.5...v1.3.6) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **aviate:** whole-body Labs gate replacement + extended manual-add date window ([37137f4](https://github.com/InfoSecJams/morphe-patches-pc/commit/37137f480a3ae14a0e5a7ffa0a0e754f2db14de2)), closes [#10129](https://github.com/InfoSecJams/morphe-patches-pc/issues/10129) [#9592](https://github.com/InfoSecJams/morphe-patches-pc/issues/9592) [#10129](https://github.com/InfoSecJams/morphe-patches-pc/issues/10129) [#9592](https://github.com/InfoSecJams/morphe-patches-pc/issues/9592)",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.3.6/patches-1.3.6.mpp",
+  "created_at": "2026-12-01T19:07:06",
+  "description": "## [1.3.7](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.6...v1.3.7) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **meteoblue:** disable PairIP 'Get this app from Play' dialog ([bfc797d](https://github.com/InfoSecJams/morphe-patches-pc/commit/bfc797d1d6504f5a56f9cc029cc5b447d5b757a0))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.3.7/patches-1.3.7.mpp",
   "signature_download_url": "",
-  "version": "1.3.6"
+  "version": "1.3.7"
 }

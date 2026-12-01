@@ -1,3 +1,9 @@
+## [1.3.7](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.6...v1.3.7) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** disable PairIP 'Get this app from Play' dialog ([bfc797d](https://github.com/InfoSecJams/morphe-patches-pc/commit/bfc797d1d6504f5a56f9cc029cc5b447d5b757a0))
+
 ## [1.3.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.5...v1.3.6) (2026-12-01)
 
 ### 🐛 Bug Fixes
