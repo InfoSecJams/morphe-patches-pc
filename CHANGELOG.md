@@ -1,3 +1,9 @@
+## [1.3.10](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.9...v1.3.10) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** drop accessFlags pin from StartupLauncherLaunchFingerprint ([05a3a04](https://github.com/InfoSecJams/morphe-patches-pc/commit/05a3a04c8bdd7f30493697b740a8e2c36a14dd70))
+
 ## [1.3.9](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.8...v1.3.9) (2026-12-01)
 
 ### 🐛 Bug Fixes
