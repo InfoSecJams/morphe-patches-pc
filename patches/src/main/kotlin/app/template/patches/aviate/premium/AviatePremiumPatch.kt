@@ -97,7 +97,7 @@ val aviatePremiumPatch = rawResourcePatch(
 }
 
 // ===== Aviate 1.6.1 (versionCode=231, HBC v98, 10,952,344 bytes) =====
-// Eleven sites. See AviatePremiumPatch_161.kt for the
+// Fourteen sites. See AviatePremiumPatch_161.kt for the
 // full per-site rationale; kept inline here because hermesPatch only accepts
 // inline pattern sets.
 // The subscription refresh callback (fn #17772) is intentionally NOT patched:
@@ -121,7 +121,10 @@ private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     hydrateIsEnterprise_161,
     contextHasFeatureAccess_161,
     tripCardCompact_161,
-    sharedTripCardCompact_161
+    sharedTripCardCompact_161,
+    labsCanChange_161,
+    manualAddPastWindowA_161,
+    manualAddPastWindowB_161
 )
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====

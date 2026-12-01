@@ -34,6 +34,8 @@
  *   K  0x85E7FE  fn #25281 SubscriptionContext hasFeatureAccess closure
  *   L1 0x67DB5E  fn #10622 TripCard       -> always TripCardCompact
  *   L2 0x6806BD  fn #10635 SharedTripCard -> always TripCardCompact
+ *   M  0x65B9D0  fn #10129 canChangeLabsFeature -> always true (Labs switches)
+ *   N1/N2        fn #9592  add-flight date picker past window stretched x24
  *
  * Former site A (hasFeatureAccess/hasFeatureFlag stub @0x556C8E forced true)
  * was REMOVED: force-enabling every flag switched on experimental wrappers
@@ -155,3 +157,38 @@ val tripCardCompact_161 =
 val sharedTripCardCompact_161 =
     "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 00 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 76" to
     "72 8B 00 01 6F 02 02 01 05 00 5E 02 02 01 5E 05 03 04 6E 05 04 01 05 44 05 05 02 A8 B0 26 02 5E 02 03 06 6E 02 04 01 02 45 07 02 03 76"
+
+// ===== Site M: Labs screen - canChangeLabsFeature (fn #10129 @ 0x65B9D0, 127 bytes) =====
+// The Labs settings rows (incl. 'radar' and 'flight_labels', both requiresPro +
+// grandfatheredAccess) disable their Switch via Not(canChangeLabsFeature(...)).
+// The stock body checks feature!='other', newValue!=defaultValue, proOnly ->
+// isPro, and finally Number(APP_BUILD_NUMBER) >= feature.minVersionCode - the
+// minVersionCode gate is what greys Radar / Flight Labels out even with the
+// Pro gates already forced true elsewhere. The ENTIRE 127-byte body is
+// replaced with LoadConstTrue r0; Ret r0 (dead code padded LoadConstFalse):
+// a prefix-only replacement desyncs instruction boundaries (byte 0x0F of the
+// original starts a 6-byte GetById crossing the patch edge, crashing
+// hermes-dec at fn #10130), so the whole body must stay self-consistent.
+val labsCanChange_161 =
+    "89 03 01 45 02 03 00 B6 8D B0 72 02 89 04 02 45 02 03 01 60 8D D3 62 04 02 45 04 03 02 E5 F5 13 02 04 B0 15 04 45 05 03 03 C0 E0 13 04 05 B2 06 05 89 04 03 10 02 04 B2 3E 02 34 04 00 3D 05 48 05 05 04 1D 00 3B 06 04 00 3B 04 04 01 5E 04 04 00 93 01 6E 04 06 01 04 45 04 04 05 1B E1 6E 04 05 01 04 45 03 03 06 BF F3 94 01 D1 06 03 01 97 03 1D 02 04 03 76 02 95 01 76 01 96 01 76 01" to
+    "95 00 76 00 89 00 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
+
+// ===== Sites N1/N2: manual add-flight date picker past window (fn #9592) =====
+// The add-flight sheet builds its calendar validRange as
+//   startDate = new Date(Date.now() - maxPastDays * 86400000)
+//   endDate   = new Date(Date.now() + 63072000000)          // +2 years
+// with maxPastDays ~= 180, capping manual adds at the last 6 months.
+// Scaling the day->ms constant from 86,400,000 to 2,073,600,000 (= x24, the
+// largest product that still fits a signed Imm32) stretches the past window
+// to ~4320 days (~11.8 years) - effectively "as far back as possible" -
+// without touching any control flow. Each 20-byte pattern spans
+// Call1(Date.now) + LoadConstInt + Mul + Sub + CreateThisForNew and is unique
+// in the bundle; only the 4 Imm32 bytes change.
+//   N1 @ fn offset 0x22BB (startDate), N2 @ fn offset 0x2331 (endDate branch).
+val manualAddPastWindowA_161 =
+    "6C 16 16 17 8C 02 00 5C 26 05 21 02 18 02 26 50 16 02 86 16" to
+    "6C 16 16 17 8C 02 00 A0 98 7B 21 02 18 02 26 50 16 02 86 16"
+
+val manualAddPastWindowB_161 =
+    "6C 17 17 19 8C 00 00 5C 26 05 21 00 18 00 26 50 17 00 86 17" to
+    "6C 17 17 19 8C 00 00 A0 98 7B 21 00 18 00 26 50 17 00 86 17"
