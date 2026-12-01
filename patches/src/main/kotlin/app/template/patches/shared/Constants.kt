@@ -206,7 +206,7 @@ val AVIATE_COMPATIBILITY = Compatibility(
         targets = listOf(
             AppTarget(version = "1.4.2", versionCode = 219),
             AppTarget(version = "1.5.1", versionCode = 222),
-            AppTarget(version = "1.6.1", versionCode = 231)
+            AppTarget(version = "1.6.1 (1)", versionCode = 231)
         )
     )
 

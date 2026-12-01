@@ -283,7 +283,7 @@
 
 ## Aviate (me.highest.aviate)
 
-**Supported versions:** `1.4.2` `1.5.1` `1.6.1`
+**Supported versions:** `1.4.2` `1.5.1` `1.6.1 (1)`
 
 | Patch | Details |
 |---|---|
