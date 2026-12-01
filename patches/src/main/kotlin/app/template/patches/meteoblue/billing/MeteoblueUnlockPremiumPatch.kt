@@ -71,6 +71,7 @@ val meteoblueUnlockPremiumPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(Constants.METEOBLUE_COMPATIBILITY)
+    dependsOn(meteoblueDisableLicenseCheckPatch)
 
     execute {
         // Patch 1: u10.e(product) (per-product StateFlow source) → always

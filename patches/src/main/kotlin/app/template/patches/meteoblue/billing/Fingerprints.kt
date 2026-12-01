@@ -76,16 +76,26 @@ object GetStoreStateFlowFingerprint : Fingerprint(
     parameters = listOf("Lg20;"),
 )
 
-// ── CheckLicenseFingerprint ────────────────────────────────────────────────────
+// ── PairIP licensecheck fingerprints ──────────────────────────────────────────
 //
-// Targets: PairIP anti-tamper license check entry point
-//   Lcom/pairip/licensecheck/LicenseClient; -> checkLicense(Landroid/content/Context;)V
+// The com.pairip.* classes are NOT obfuscated (they survive R8), so these
+// fingerprints are stable across meteoblue releases.
 //
-// Called from com.pairip.application.Application.attachBaseContext(). It binds
-// to the Google Play licensing service and, for sideloaded / repatched installs,
-// pops the "Get this app from Play" / "To continue using meteoblue weather &
-// radar maps, get it on Google Play" remediation dialog (LicenseActivity) on
-// startup. The pairip classes are NOT obfuscated, so this survives R8.
+// Kill chain of the "Get this app from Play" / "To continue using meteoblue
+// weather & radar maps, get it on Google Play" remediation dialog:
+//
+//   Application.attachBaseContext / LicenseContentProvider.insert
+//     └─ LicenseClient.checkLicense(Context)            ← entry point
+//         └─ initializeLicenseCheck()
+//             ├─ performLocalInstallerCheck()           ← installer != com.android.vending → fail
+//             └─ bindToLicensingService → checkLicenseInternal → processResponse
+//                 └─ handleError(LicenseCheckException)
+//                     ├─ startPaywallActivity(PendingIntent)  ← Play-rendered paywall dialog
+//                     └─ scheduleAppShutdown()          ← closes the app afterwards
+//
+// All of these are no-op'd for defence in depth: even if a future build adds a
+// new entry point into the license flow, the dialog can no longer be shown and
+// the app can no longer shut itself down.
 //
 object CheckLicenseFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
@@ -93,4 +103,32 @@ object CheckLicenseFingerprint : Fingerprint(
     returnType = "V",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     parameters = listOf("Landroid/content/Context;"),
+)
+
+object PerformLocalInstallerCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "performLocalInstallerCheck",
+    returnType = "Z",
+    parameters = listOf(),
+)
+
+object StartPaywallActivityFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "startPaywallActivity",
+    returnType = "V",
+    parameters = listOf("Landroid/app/PendingIntent;"),
+)
+
+object ScheduleAppShutdownFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "scheduleAppShutdown",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+object HandleErrorFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "handleError",
+    returnType = "V",
+    parameters = listOf("Lcom/pairip/licensecheck/LicenseCheckException;"),
 )
