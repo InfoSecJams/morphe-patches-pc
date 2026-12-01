@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "patches": [
     {
       "name": "AAAD Premium",
@@ -5826,12 +5826,12 @@
           "signatures": null,
           "targets": [
             {
-              "version": "Cirrus Uncinus 3.0.4",
+              "version": "Cirrus Uncinus 3.1.9",
               "versionCodes": {
-                "ARM64_V8A": 27024,
-                "ARMEABI_V7A": 27024,
-                "X86_64": 27024,
-                "X86": 27024
+                "ARM64_V8A": 27052,
+                "ARMEABI_V7A": 27052,
+                "X86_64": 27052,
+                "X86": 27052
               },
               "isExperimental": false,
               "minSdk": null,

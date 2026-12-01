@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.4** (`main`) · **319 patches** across **228 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.5** (`main`) · **319 patches** across **228 apps** · back to [README](README.md)
 
 ---
 
@@ -1186,7 +1186,7 @@
 
 ## meteoblue Weather (com.meteoblue.droid)
 
-**Supported versions:** `Cirrus Uncinus 3.0.4`
+**Supported versions:** `Cirrus Uncinus 3.1.9`
 
 | Patch | Details |
 |---|---|

@@ -1,3 +1,9 @@
+## [1.3.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.4...v1.3.5) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** support Cirrus Uncinus 3.1.9 (obfuscated billing) ([1738ae7](https://github.com/InfoSecJams/morphe-patches-pc/commit/1738ae745861e97644ae5fcb777f7667a950fff7))
+
 ## [1.3.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.3...v1.3.4) (2026-12-01)
 
 ### 🐛 Bug Fixes
