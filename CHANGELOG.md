@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.0...v1.3.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** keep 1.6.1 session-refresh callback intact ([106593f](https://github.com/InfoSecJams/morphe-patches-pc/commit/106593f2c67619813bab62827faa9b7cd1957c17)), closes [#17772](https://github.com/InfoSecJams/morphe-patches-pc/issues/17772)
+
 ## [1.3.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.1...v1.3.0) (2026-12-01)
 
 ### 🐛 Bug Fixes
