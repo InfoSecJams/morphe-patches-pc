@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T10:59:25",
-  "description": "## [1.2.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.0...v1.2.1) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **pocketcasts-wear:** adapt patch to 8.26w — drop removed status enum, fix mapper register range ([308eb85](https://github.com/InfoSecJams/morphe-patches-pc/commit/308eb8540b28d0336d22103bd80f867c6dafff98))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.2.1/patches-1.2.1.mpp",
+  "created_at": "2026-12-01T12:38:37",
+  "description": "## [1.3.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.1...v1.3.0) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **aviate:** make 1.6.1 patterns decoder-safe — replace whole function bodies (B/C/D/F/G) padded with LoadConstFalse so linear disassemblers stay aligned after the early Ret ([d24de2e](https://github.com/InfoSecJams/morphe-patches-pc/commit/d24de2e3f060b7c9d5dcaa28f8186c3a88ffe465))\n\n### ✨ New Features\n\n* unlock Aviate Pro on 1.6.1 (versionCode 231) ([413d094](https://github.com/InfoSecJams/morphe-patches-pc/commit/413d0941e75a47b3d0805028e49bec37faeaf426))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.3.0/patches-1.3.0.mpp",
   "signature_download_url": "",
-  "version": "1.2.1"
+  "version": "1.3.0"
 }

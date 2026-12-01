@@ -1,3 +1,13 @@
+## [1.3.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.1...v1.3.0) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** make 1.6.1 patterns decoder-safe — replace whole function bodies (B/C/D/F/G) padded with LoadConstFalse so linear disassemblers stay aligned after the early Ret ([d24de2e](https://github.com/InfoSecJams/morphe-patches-pc/commit/d24de2e3f060b7c9d5dcaa28f8186c3a88ffe465))
+
+### ✨ New Features
+
+* unlock Aviate Pro on 1.6.1 (versionCode 231) ([413d094](https://github.com/InfoSecJams/morphe-patches-pc/commit/413d0941e75a47b3d0805028e49bec37faeaf426))
+
 ## [1.2.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.0...v1.2.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
