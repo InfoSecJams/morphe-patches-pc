@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.0...v1.2.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **pocketcasts-wear:** adapt patch to 8.26w — drop removed status enum, fix mapper register range ([308eb85](https://github.com/InfoSecJams/morphe-patches-pc/commit/308eb8540b28d0336d22103bd80f867c6dafff98))
+
 ## [1.2.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.1.0...v1.2.0) (2026-12-01)
 
 ### ✨ New Features

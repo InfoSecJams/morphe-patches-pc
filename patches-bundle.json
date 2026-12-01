@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T10:01:10",
-  "description": "## [1.2.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.1.0...v1.2.0) (2026-12-01)\n\n### ✨ New Features\n\n* support Pocket Casts 8.26 ([9751dd9](https://github.com/InfoSecJams/morphe-patches-pc/commit/9751dd9985324972713e9acb19a3be8a76d9091d))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.2.0/patches-1.2.0.mpp",
+  "created_at": "2026-12-01T10:59:25",
+  "description": "## [1.2.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.2.0...v1.2.1) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **pocketcasts-wear:** adapt patch to 8.26w — drop removed status enum, fix mapper register range ([308eb85](https://github.com/InfoSecJams/morphe-patches-pc/commit/308eb8540b28d0336d22103bd80f867c6dafff98))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.2.1/patches-1.2.1.mpp",
   "signature_download_url": "",
-  "version": "1.2.0"
+  "version": "1.2.1"
 }
