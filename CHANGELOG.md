@@ -1,3 +1,9 @@
+## [1.3.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.2...v1.3.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** unlock Pro features in 1.6.1 via hydration snapshot and context gate sites ([0f03cd4](https://github.com/InfoSecJams/morphe-patches-pc/commit/0f03cd411f2bbe908b6b7b196b4efee6d2d457f9))
+
 ## [1.3.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.1...v1.3.2) (2026-12-01)
 
 ### 🐛 Bug Fixes

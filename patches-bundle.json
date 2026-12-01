@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T13:19:29",
-  "description": "## [1.3.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.1...v1.3.2) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **aviate:** target exact version string 1.6.1 (1) (versionCode 231) ([25577dd](https://github.com/InfoSecJams/morphe-patches-pc/commit/25577ddf99820be02c8359228e294d01220f4077))\n* **ci:** recompute SHA256SUMS after gradle publish so release checksums match the uploaded mpp ([57a9247](https://github.com/InfoSecJams/morphe-patches-pc/commit/57a9247de3f357dcbbf3b8306412a4654fd005e3))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.3.2/patches-1.3.2.mpp",
+  "created_at": "2026-12-01T14:15:00",
+  "description": "## [1.3.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.2...v1.3.3) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **aviate:** unlock Pro features in 1.6.1 via hydration snapshot and context gate sites ([0f03cd4](https://github.com/InfoSecJams/morphe-patches-pc/commit/0f03cd411f2bbe908b6b7b196b4efee6d2d457f9))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.3.3/patches-1.3.3.mpp",
   "signature_download_url": "",
-  "version": "1.3.2"
+  "version": "1.3.3"
 }
