@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-01T17:43:17",
-  "description": "## [1.0.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.2...v1.0.3) (2026-11-01)\n\n### 🐛 Bug Fixes\n\n* include Aviate 1.5.1 patterns in build ([52b8c34](https://github.com/InfoSecJams/morphe-patches-pc/commit/52b8c34e5b3cceba470a32b9a7922dd5bf2aeb48))\n* update aviate to 1.5.1 ([7a6bb86](https://github.com/InfoSecJams/morphe-patches-pc/commit/7a6bb866e0477ab52dcc4968671456836ab43f4f))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.0.3/patches-1.0.3.mpp",
+  "created_at": "2026-12-01T09:50:45",
+  "description": "## [1.1.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.3...v1.1.0) (2026-12-01)\n\n### ✨ New Features\n\n* add Pocket Casts Wear OS Unlock Patron patch ([5e3330c](https://github.com/InfoSecJams/morphe-patches-pc/commit/5e3330c4c959bf1484b0f640b4e247015a130245))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.1.0/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.3"
+  "version": "1.1.0"
 }

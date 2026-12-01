@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.3...v1.1.0) (2026-12-01)
+
+### ✨ New Features
+
+* add Pocket Casts Wear OS Unlock Patron patch ([5e3330c](https://github.com/InfoSecJams/morphe-patches-pc/commit/5e3330c4c959bf1484b0f640b4e247015a130245))
+
 ## [1.0.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.0.2...v1.0.3) (2026-11-01)
 
 ### 🐛 Bug Fixes
