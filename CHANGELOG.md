@@ -1,3 +1,9 @@
+## [1.3.8](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.7...v1.3.8) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** neutralise full PairIP remediation chain and chain into Unlock Premium ([c2cacb0](https://github.com/InfoSecJams/morphe-patches-pc/commit/c2cacb0d3212f7d60f9f65a5e71e5dd079331bf6))
+
 ## [1.3.7](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.6...v1.3.7) (2026-12-01)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.7** (`main`) · **320 patches** across **228 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.8** (`main`) · **320 patches** across **228 apps** · back to [README](README.md)
 
 ---
 
@@ -1190,7 +1190,7 @@
 
 | Patch | Details |
 |---|---|
-| **Disable Play license check** | Removes the PairIP 'Get this app from Play' startup dialog by no-oping LicenseClient.checkLicense(). |
+| **Disable Play license check** | Removes the PairIP 'Get this app from Play' startup dialog by disabling the whole LicenseClient remediation chain. |
 | **Unlock Premium** | Unlocks all meteoblue Weather premium features by making the billing repository always report an active purchase. |
 
 ---
