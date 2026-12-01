@@ -75,3 +75,22 @@ object GetStoreStateFlowFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC),
     parameters = listOf("Lg20;"),
 )
+
+// ── CheckLicenseFingerprint ────────────────────────────────────────────────────
+//
+// Targets: PairIP anti-tamper license check entry point
+//   Lcom/pairip/licensecheck/LicenseClient; -> checkLicense(Landroid/content/Context;)V
+//
+// Called from com.pairip.application.Application.attachBaseContext(). It binds
+// to the Google Play licensing service and, for sideloaded / repatched installs,
+// pops the "Get this app from Play" / "To continue using meteoblue weather &
+// radar maps, get it on Google Play" remediation dialog (LicenseActivity) on
+// startup. The pairip classes are NOT obfuscated, so this survives R8.
+//
+object CheckLicenseFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "checkLicense",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Landroid/content/Context;"),
+)
