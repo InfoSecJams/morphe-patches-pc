@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.1...v1.3.2) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** target exact version string 1.6.1 (1) (versionCode 231) ([25577dd](https://github.com/InfoSecJams/morphe-patches-pc/commit/25577ddf99820be02c8359228e294d01220f4077))
+* **ci:** recompute SHA256SUMS after gradle publish so release checksums match the uploaded mpp ([57a9247](https://github.com/InfoSecJams/morphe-patches-pc/commit/57a9247de3f357dcbbf3b8306412a4654fd005e3))
+
 ## [1.3.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.0...v1.3.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
