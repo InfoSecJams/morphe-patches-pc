@@ -1,65 +1,77 @@
 package app.template.patches.meteoblue.billing
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 
+// ── meteoblue Weather 3.1.9 (Cirrus Uncinus, versionCode 27052) ───────────────
+//
+// Since 3.1.x the app ships fully R8-obfuscated (single classes.dex). The old
+// non-obfuscated names (BillingRepository, BillingDataSource, getStoreStateFlow,
+// kotlinx.coroutines.flow.FlowKt, ...) no longer exist. Obfuscation map
+// (verified against the 3.1.9 smali):
+//
+//   BillingRepository            → Lqm7;   (sole implementor of the
+//                                           non-obfuscated interface
+//                                           BillingRepositoryInterface)
+//   BillingDataSource (backing)  → Lu10;   (per-product StateFlows in the
+//                                           D/E HashMaps, keyed by product id)
+//   StoreState (sealed base)     → Lc10;   (field a:Z)
+//   StoreState.PurchasedOK       → La10;   (ctor <init>(J)V, purchaseDate)
+//   StoreState.NotPurchasedOK    → Lz00;   (singleton b)
+//   StateFlow / MutableStateFlow → Ldw4;   (factory Lew4;->a(Object)Ldw4;)
+//   Flow                         → Lyk1;
+//   PurchasableProduct           → Lg20;   (AD_FREE_SUBSCRIPTION constant)
+//
+// BillingDataSource method → u10 method (3.1.9):
+//   getStateFlow(product) StateFlow<StoreState> → u10.e(Lg20;)Lbw4;
+//       Source of truth for the per-product purchase state. Returns the
+//       (cached) StateFlow from which EVERYTHING downstream is derived:
+//       qm7.a (isPurchased) maps it through g10/nf lambdas
+//       (instanceof a10 → Boolean) and qm7.m (getStoreStateFlow) wraps it
+//       for the store screen UI. Patching e() therefore unlocks both the
+//       premium gate and the store screen in one place.
+//   getStoreStateFlow(product) Flow<StoreState> → qm7.m(Lg20;)Lyk1;
+//       Reads the raw MutableStateFlow from the u10.E HashMap directly
+//       (NOT via e()), so it needs its own patch.
+//
+// NOTE: qm7.a itself is deliberately NOT patched — its declared return type
+// is the final class Lc20; (a synthetic cold-flow), and a dw4 returned from
+// it would fail ART's return-type assignability check. u10.e returns the
+// Lbw4; interface, which dw4 implements, so the injection below verifies.
+//
+// The method names e/m are obfuscated and may change between releases, but
+// the signatures below are unique inside their classes (verified in 3.1.9).
+//
 // ── IsPurchasedFingerprint ─────────────────────────────────────────────────────
 //
-// Targets: BillingRepository.isPurchased(PurchasableProduct)Flow<Boolean>
-//   Lcom/meteoblue/droid/data/repository/BillingRepository;
-//   -> isPurchased(Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface$PurchasableProduct;)Lkotlinx/coroutines/flow/Flow;
+// Targets: u10.getStateFlow-equivalent (source of the premium gate)
+//   Lu10; -> e(Lg20;)Lbw4;
 //
-// This is the central premium gate. The method:
-//   1. Calls BillingDataSource.getStoreStateFlow(product) → Flow<StoreState>
-//   2. Maps: storeState instanceof StoreState.PurchasedOK → Boolean
-//   3. Returns Flow<Boolean> — observed by every premium feature check
-//
-// The observer flow yields false whenever the billing session has no valid
-// purchase (re-signed APK, no Play subscription). Patching this to emit
-// true unconditionally bypasses the entire Google Play Billing gate.
-//
-// Both class name and method name are NON-OBFUSCATED (package-private class
-// com.meteoblue.droid.data.repository.BillingRepository, method isPurchased).
-// Using definingClass + name is stable and safe across minor app versions.
-//
-// Fingerprint uses a stable anchor: the log string "isPurchased: " which appears
-// in the coroutine body of this exact method, uniquely identifying it.
-//
-// DEX: classes4.dex
-// Access: public, non-static
-// Return: Lkotlinx/coroutines/flow/Flow;
-// Params: [Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface$PurchasableProduct;]
+// Patching this to emit PurchasedOK unconditionally bypasses the entire
+// Google Play Billing gate for every premium feature: qm7.a (isPurchased,
+// observed by AppMainViewModel / WebViewViewModel / weather repository)
+// maps this exact flow via instanceof a10 → Boolean.
 //
 object IsPurchasedFingerprint : Fingerprint(
-    definingClass = "Lcom/meteoblue/droid/data/repository/BillingRepository;",
-    name = "isPurchased",
-    returnType = "Lkotlinx/coroutines/flow/Flow;",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    parameters = listOf("Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface\$PurchasableProduct;"),
+    definingClass = "Lu10;",
+    name = "e",
+    returnType = "Lbw4;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Lg20;"),
 )
 
 // ── GetStoreStateFlowFingerprint ───────────────────────────────────────────────
 //
-// Targets: BillingDataSource.getStoreStateFlow(PurchasableProduct)Flow<StoreState>
-//   Lcom/meteoblue/droid/data/billing/BillingDataSource;
-//   -> getStoreStateFlow(Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface$PurchasableProduct;)Lkotlinx/coroutines/flow/Flow;
+// Targets: qm7.getStoreStateFlow-equivalent
+//   Lqm7; -> m(Lg20;)Lyk1;
 //
-// Returns a StateFlow<StoreState> for the given product. The downstream
-// isPurchased() maps this to Boolean by checking instanceof PurchasedOK.
-// Also used directly by StoreViewModel to show purchase UI state.
-//
-// Non-obfuscated class and method name — safe to pin directly.
-// DEX: classes4.dex
-// Access: public, non-static
-// Return: Lkotlinx/coroutines/flow/Flow;
-// Params: [Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface$PurchasableProduct;]
+// Returns the StoreState flow read directly by StoreViewModel to render the
+// purchase screen UI (showing "Purchased" vs the buy button).
 //
 object GetStoreStateFlowFingerprint : Fingerprint(
-    definingClass = "Lcom/meteoblue/droid/data/billing/BillingDataSource;",
-    name = "getStoreStateFlow",
-    returnType = "Lkotlinx/coroutines/flow/Flow;",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    parameters = listOf("Lcom/meteoblue/droid/data/repository/BillingRepositoryInterface\$PurchasableProduct;"),
+    definingClass = "Lqm7;",
+    name = "m",
+    returnType = "Lyk1;",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    parameters = listOf("Lg20;"),
 )

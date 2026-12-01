@@ -924,7 +924,7 @@ val METEOBLUE_COMPATIBILITY = Compatibility(
         packageName = "com.meteoblue.droid",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x0077CC,
-        targets = listOf(AppTarget(version = "Cirrus Uncinus 3.0.4", versionCode = 27024))
+        targets = listOf(AppTarget(version = "Cirrus Uncinus 3.1.9", versionCode = 27052))
     )
 
 val MIGRACONNECT_COMPATIBILITY = Compatibility(
