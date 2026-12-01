@@ -43,6 +43,9 @@ import app.template.patches.shared.Constants.AVIATE_COMPATIBILITY
  * Version history:
  *   v1.0.1 (versionCode=201): fn #6699, #7657, #7659, #15648 (old offsets)
  *   v1.1.0-beta.1 (versionCode=202): fn #6791, #7761, #7763, #15987 (current)
+ *   v1.6.1 (versionCode=231): fn #8061, #8063, #8064, #17772, #7655, #25275, #6841
+ *     — see AviatePremiumPatch_161.kt. Same seven-site structure as 1.5.1;
+ *     isFeatureGated/isGrandfatheredFeature grew to 50 bytes (find-closure call).
  *   v1.4.2 (versionCode=219): fn #16932, #23615, #7483 — see AviatePremiumPatch_142.kt
  *     and INSTRUCTIONS_142.md. The 1.1.0 patterns below DO NOT exist in 1.4.2;
  *     the subscription module was restructured (useState initializer is now
@@ -87,10 +90,25 @@ val aviatePremiumPatch = rawResourcePatch(
     dependsOn(aviateLicensePatch, hermesPatchSets {
         listOf(
             aviatePatterns142(),
-            aviatePatterns151()
+            aviatePatterns151(),
+            aviatePatterns161()
         )
     })
 }
+
+// ===== Aviate 1.6.1 (versionCode=231, HBC v98, 10,952,344 bytes) =====
+// Seven sites, 26 bytes changed in total. See AviatePremiumPatch_161.kt for the
+// full per-site rationale; kept inline here because hermesPatch only accepts
+// inline pattern sets.
+private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
+    hasFeatureFlag_161,
+    isFeatureGated_161,
+    isGrandfatheredFeature_161,
+    refreshCallbackNoop_161,
+    isProUser_161,
+    effectiveNativeAccess_161,
+    deriveNativeSubscriptionActive_161
+)
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====
 // Every pattern verified to appear EXACTLY ONCE in the 1.4.2 bundle and

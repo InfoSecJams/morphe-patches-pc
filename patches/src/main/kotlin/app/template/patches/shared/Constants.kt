@@ -205,7 +205,8 @@ val AVIATE_COMPATIBILITY = Compatibility(
         appIconColor = 0x1A73E8,
         targets = listOf(
             AppTarget(version = "1.4.2", versionCode = 219),
-            AppTarget(version = "1.5.1", versionCode = 222)
+            AppTarget(version = "1.5.1", versionCode = 222),
+            AppTarget(version = "1.6.1", versionCode = 231)
         )
     )
 
