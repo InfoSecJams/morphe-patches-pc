@@ -1,5 +1,6 @@
 package app.template.patches.meteoblue.billing
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.returnEarly
 import app.template.patches.shared.Constants.METEOBLUE_COMPATIBILITY
@@ -21,11 +22,19 @@ import app.template.patches.shared.Constants.METEOBLUE_COMPATIBILITY
 // licensing service and pops the Play-rendered paywall dialog above, then shuts
 // the app down (scheduleAppShutdown).
 //
-// Fix (defence in depth — every entry point is neutralised):
-//   0. StartupLauncher.launch()     → return-void  (the native VM startup
-//      program "XoZ9BFDBBsAoaRXr" never runs — THIS is what popped the dialog;
-//      it executes natively from MeteoblueApplication.<clinit>, i.e. BEFORE
-//      attachBaseContext, which is why pure Java-side no-ops were not enough)
+// Fix (v1.3.11 — "run the VM, blindfold the dialog"):
+//
+// v1.3.9/v1.3.10 no-op'ed StartupLauncher.launch() — and the app stopped
+// starting altogether. Reason: the startup program assets/XoZ9BFDBBsAoaRXr is
+// NOT merely a license check. Its string table references MainActivity$c…
+// synthetics, MeteoblueApplication$c…, WeatherDatabase,
+// DashboardCardPreferenceManager, OldWidgetUpdateService and billing wiring —
+// the VM program performs ESSENTIAL APP INITIALISATION natively before
+// attachBaseContext. Skipping it leaves the app dead.
+//
+// So launch() now runs UNTOUCHED and the dialog is killed at the last Java
+// choke point instead:
+//   0. StartupLauncher.launch()     → UNPATCHED (the VM program must run)
 //   0b. SignatureCheck.verifyIntegrity() → return-void  (would otherwise throw
 //      SignatureTamperedException on the re-signed APK and crash the app)
 //   1. checkLicense()               → return-void  (never contact Play at all)
@@ -36,8 +45,17 @@ import app.template.patches.shared.Constants.METEOBLUE_COMPATIBILITY
 //
 // The rest of the PairIP VM (VMRunner / libpairipcore) stays INTACT: ~20 app
 // classes (receivers, maplibre networking, ads) execute VM-protected methods
-// through VMRunner.invoke(), and those programs are separate from the startup
-// program. Only the startup program is skipped.
+// through VMRunner.invoke(), and the startup program itself now runs too.
+//
+//   6. LicenseActivity.onStart()    → super.onStart(); finish(); return
+//      (whoever detects the failed check — the native VM program via
+//      Intent/ComponentName or the Java chain — ends up launching
+//      com.pairip.licensecheck.LicenseActivity, whose onStart() shows the
+//      paywall ("Get this app from Play") or an error dialog. Finishing the
+//      activity right after super.onStart() means no dialog can EVER appear,
+//      regardless of which path started it.)
+//   7. showErrorDialog() / showPaywallAndCloseApp() → return-void
+//      (belt & braces: the two dialog builders themselves)
 //
 @Suppress("unused")
 val meteoblueDisableLicenseCheckPatch = bytecodePatch(
@@ -50,13 +68,28 @@ val meteoblueDisableLicenseCheckPatch = bytecodePatch(
     compatibleWith(METEOBLUE_COMPATIBILITY)
 
     execute {
-        // ── StripPairip: kill the native startup program ──────────────────
-        // Runs from MeteoblueApplication.<clinit> (also AppComponentFactory /
-        // CoreComponentFactory <clinit>) BEFORE any Java license code. The VM
-        // program performs the anti-tamper + license check natively and pops
-        // the Play paywall dialog. No-op'ing launch() disables it for ALL
-        // four call sites at once.
-        StartupLauncherLaunchFingerprint.method.returnEarly()
+        // ── LicenseActivity: the dialog itself ─────────────────────────────
+        // v1.3.11: launch() is intentionally NOT patched any more — the VM
+        // startup program performs essential app initialisation (skipping it
+        // in v1.3.9/v1.3.10 left the app unable to start). Instead the dialog
+        // is killed here: LicenseActivity.onStart() dispatches on the
+        // "activitytype" extra to showPaywallAndCloseApp() (the "Get this app
+        // from Play" paywall) or showErrorDialog(). super.onStart() first
+        // keeps Android's SuperNotCalledException check happy, then finish()
+        // closes the activity before any dialog is inflated.
+        LicenseActivityOnStartFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-super {p0}, Landroid/app/Activity;->onStart()V
+                invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+                return-void
+            """.trimIndent(),
+        )
+
+        // Defence in depth: the two dialog builders can never show anything
+        // even if some other path reaches them.
+        ShowErrorDialogFingerprint.method.returnEarly()
+        ShowPaywallAndCloseAppFingerprint.method.returnEarly()
 
         // Signature check: throws SignatureTamperedException on a re-signed
         // APK, which would crash the app at attachBaseContext.

@@ -150,17 +150,33 @@ object HandleErrorFingerprint : Fingerprint(
 //        │                                        on a re-signed APK
 //        └─ LicenseClient.checkLicense()        ← Java-side chain (no-op'd above)
 //
-// Because the native startup program runs FIRST, no-op'ing only the Java
-// LicenseClient chain (v1.3.7 / v1.3.8) did NOT remove the dialog. Both entry
-// points below must be neutralised as well (StripPairip approach).
+// v1.3.11: StartupLauncher.launch() is NO LONGER patched. The startup program
+// assets/XoZ9BFDBBsAoaRXr is not merely a license check — its string table
+// references MainActivity$c… synthetics, MeteoblueApplication$c…,
+// WeatherDatabase, DashboardCardPreferenceManager, OldWidgetUpdateService and
+// billing wiring, i.e. it performs ESSENTIAL APP INITIALISATION natively.
+// No-op'ing launch() (v1.3.9 / v1.3.10) therefore left the app unable to
+// start. launch() now runs untouched; the paywall dialog is killed at the
+// last Java choke point instead — LicenseActivity (fingerprints below).
 //
-object StartupLauncherLaunchFingerprint : Fingerprint(
-    definingClass = "Lcom/pairip/StartupLauncher;",
-    name = "launch",
+object LicenseActivityOnStartFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "onStart",
     returnType = "V",
-    // No accessFlags pin: launch() is "public static declared-synchronized",
-    // and Morphe's flag matching rejects partial flag sets (broke 3.1.9).
-    // Class + name + ()V is already unique.
+    parameters = listOf(),
+)
+
+object ShowErrorDialogFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "showErrorDialog",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+object ShowPaywallAndCloseAppFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "showPaywallAndCloseApp",
+    returnType = "V",
     parameters = listOf(),
 )
 
