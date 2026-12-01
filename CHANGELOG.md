@@ -1,3 +1,9 @@
+## [1.3.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.5...v1.3.6) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **aviate:** whole-body Labs gate replacement + extended manual-add date window ([37137f4](https://github.com/InfoSecJams/morphe-patches-pc/commit/37137f480a3ae14a0e5a7ffa0a0e754f2db14de2)), closes [#10129](https://github.com/InfoSecJams/morphe-patches-pc/issues/10129) [#9592](https://github.com/InfoSecJams/morphe-patches-pc/issues/9592) [#10129](https://github.com/InfoSecJams/morphe-patches-pc/issues/10129) [#9592](https://github.com/InfoSecJams/morphe-patches-pc/issues/9592)
+
 ## [1.3.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.4...v1.3.5) (2026-12-01)
 
 ### 🐛 Bug Fixes
