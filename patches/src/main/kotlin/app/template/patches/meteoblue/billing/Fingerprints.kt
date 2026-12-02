@@ -187,3 +187,20 @@ object VerifyIntegrityFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     parameters = listOf("Landroid/content/Context;"),
 )
+
+// v1.3.12: verifySignatureMatches(String)Z has ZERO Java callers — it is the
+// JNI callback that libpairipcore invokes natively to validate the signing
+// certificate of the INSTALLED package against the Play cert hashes baked into
+// the class (expectedSignature / expectedLegacyUpgradedSignature). On a
+// re-signed (patched) APK it returns false and the NATIVE pairipcore layer
+// triggers the "Get this app from Play" paywall — which is why the dialog
+// survived v1.3.11 even though every Java-side path was neutered. Forcing it
+// to return true makes the native integrity check pass while the VM program
+// keeps performing its essential app initialisation.
+object VerifySignatureMatchesFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/SignatureCheck;",
+    name = "verifySignatureMatches",
+    returnType = "Z",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Ljava/lang/String;"),
+)

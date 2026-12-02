@@ -95,6 +95,14 @@ val meteoblueDisableLicenseCheckPatch = bytecodePatch(
         // APK, which would crash the app at attachBaseContext.
         VerifyIntegrityFingerprint.method.returnEarly()
 
+        // v1.3.12 — THE ACTUAL FIX for the surviving "Get this app from Play"
+        // dialog: libpairipcore calls SignatureCheck.verifySignatureMatches()
+        // via JNI with the installed package's signing certificate. On a
+        // re-signed APK it returned false and the NATIVE layer popped the
+        // Play paywall — unreachable from Java, hence immune to every v1.3.11
+        // no-op. Force it to true so the native integrity check passes.
+        VerifySignatureMatchesFingerprint.method.returnEarly(true)
+
         // ── Java-side LicenseClient remediation chain ─────────────────────
         // Entry point: never contact the Google Play licensing service.
         CheckLicenseFingerprint.method.returnEarly()
