@@ -150,14 +150,17 @@ object HandleErrorFingerprint : Fingerprint(
 //        │                                        on a re-signed APK
 //        └─ LicenseClient.checkLicense()        ← Java-side chain (no-op'd above)
 //
-// v1.3.11: StartupLauncher.launch() is NO LONGER patched. The startup program
-// assets/XoZ9BFDBBsAoaRXr is not merely a license check — its string table
-// references MainActivity$c… synthetics, MeteoblueApplication$c…,
-// WeatherDatabase, DashboardCardPreferenceManager, OldWidgetUpdateService and
-// billing wiring, i.e. it performs ESSENTIAL APP INITIALISATION natively.
-// No-op'ing launch() (v1.3.9 / v1.3.10) therefore left the app unable to
-// start. launch() now runs untouched; the paywall dialog is killed at the
-// last Java choke point instead — LicenseActivity (fingerprints below).
+// v1.3.14 (Strip PairIP): the startup program's ONLY irreplaceable effect is
+// defining five hidden lifecycle classes (MeteoblueApplication$c2020060317,
+// MainActivity$c2020060317..320) and wiring the reflective Method fields
+// (YBDTAplBXyGS / AwRqQxiCkQ) that the visible lifecycle stubs dispatch
+// through. That hidden DEX is extracted from the VM asset (embedded at offset
+// 287982, magic-prefixed) and shipped via extendWith; the five stubs are
+// redirected to invoke the hidden implementations DIRECTLY. launch() is then
+// no-op'ed so the native VM (and its native anti-tamper / paywall logic)
+// never runs at startup. The 24 OTHER VM programs (receiver / AsyncTask
+// method bodies, which exist ONLY as VM bytecode) keep running through
+// VMRunner untouched.
 //
 object LicenseActivityOnStartFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
@@ -274,5 +277,66 @@ object ExitAppFingerprint : Fingerprint(
     name = "exitApp",
     returnType = "V",
     accessFlags = listOf(AccessFlags.PROTECTED),
+    parameters = listOf(),
+)
+
+// ── Strip PairIP fingerprints ────────────────────────────────────────────────
+//
+// launch() is "public static declared-synchronized" in 3.1.9 — do NOT pin
+// accessFlags (Morphe flag matching requires exact sets).
+object StartupLauncherLaunchFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/StartupLauncher;",
+    name = "launch",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+// The five visible lifecycle methods are reflective trampolines: they box
+// their parameters into Object[] and call Method.invoke on a static field
+// that only the native VM populates. Each redirects to the corresponding
+// hidden implementation (shipped via extendWith):
+//
+//   MeteoblueApplication.onCreate()      → YBDTAplBXyGS.RKdqJLG
+//     → MeteoblueApplication\$c2020060317.onCreate(Application)V
+//   MainActivity.onCreate(Bundle)        → YBDTAplBXyGS.zOzasWedlk
+//     → MainActivity\$c2020060317.onCreate(MainActivity, Bundle)V
+//   MainActivity.onDestroy()             → AwRqQxiCkQ.OKlTavfDzP
+//     → MainActivity\$c2020060318.onDestroy(MainActivity)V
+//   MainActivity.onResume()              → AwRqQxiCkQ.EInFeVtjmavNI
+//     → MainActivity\$c2020060319.onResume(MainActivity)V
+//   MainActivity.onStop()                → YBDTAplBXyGS.OeBJLmLeWFrB
+//     → MainActivity\$c2020060320.onStop(MainActivity)V
+object MeteoblueApplicationOnCreateStubFingerprint : Fingerprint(
+    definingClass = "Lcom/meteoblue/droid/MeteoblueApplication;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+object MainActivityOnCreateStubFingerprint : Fingerprint(
+    definingClass = "Lcom/meteoblue/droid/view/MainActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
+object MainActivityOnDestroyStubFingerprint : Fingerprint(
+    definingClass = "Lcom/meteoblue/droid/view/MainActivity;",
+    name = "onDestroy",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+object MainActivityOnResumeStubFingerprint : Fingerprint(
+    definingClass = "Lcom/meteoblue/droid/view/MainActivity;",
+    name = "onResume",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+object MainActivityOnStopStubFingerprint : Fingerprint(
+    definingClass = "Lcom/meteoblue/droid/view/MainActivity;",
+    name = "onStop",
+    returnType = "V",
     parameters = listOf(),
 )
