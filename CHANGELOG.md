@@ -1,3 +1,9 @@
+## [1.3.12](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.11...v1.3.12) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** force PairIP SignatureCheck.verifySignatureMatches to true (native JNI callback) ([975aee7](https://github.com/InfoSecJams/morphe-patches-pc/commit/975aee7c9a9f462f8d130f1c1457831503a62133))
+
 ## [1.3.11](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.10...v1.3.11) (2026-12-01)
 
 ### 🐛 Bug Fixes

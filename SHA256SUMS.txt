@@ -1,1 +1,1 @@
-765583a7a52fb034f8b5a384ae000c92928c4b10819528c143003de380dcfaef  patches/build/libs/patches-1.3.11.mpp
+30ddb6626be9781cc37d217bf8eb637987cc5481f7cb1ba89ed1903c2acc8fda  patches/build/libs/patches-1.3.12.mpp
