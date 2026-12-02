@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.13",
+  "version": "1.3.14",
   "patches": [
     {
       "name": "AAAD Premium",
@@ -3405,6 +3405,37 @@
       ]
     },
     {
+      "name": "Strip PairIP protection",
+      "description": "Skips the PairIP native startup VM program and restores real app initialisation by shipping the VM-encrypted lifecycle classes and redirecting the reflective lifecycle stubs. Required for the app to start on 3.1.8+.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.meteoblue.droid",
+          "name": "meteoblue Weather",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0077CC",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "Cirrus Uncinus 3.1.9",
+              "versionCodes": {
+                "ARM64_V8A": 27052,
+                "ARMEABI_V7A": 27052,
+                "X86_64": 27052,
+                "X86": 27052
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlock Ad-Free",
       "description": "Forces FlightAware ad-free subscribed state.",
       "default": true,
@@ -5847,6 +5878,7 @@
       "description": "Unlocks all meteoblue Weather premium features by making the billing repository always report an active purchase.",
       "default": true,
       "dependencies": [
+        "BytecodePatch",
         "BytecodePatch"
       ],
       "compatiblePackages": [

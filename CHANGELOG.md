@@ -1,3 +1,9 @@
+## [1.3.14](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.13...v1.3.14) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** ship hidden PairIP lifecycle DEX, redirect reflective stubs, skip native startup VM ([b649b9b](https://github.com/InfoSecJams/morphe-patches-pc/commit/b649b9be183b5d817f9563eb57f8062a9147d2cf))
+
 ## [1.3.13](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.12...v1.3.13) (2026-12-02)
 
 ### 🐛 Bug Fixes
