@@ -1,3 +1,9 @@
+## [1.3.13](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.12...v1.3.13) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** seal JNI license-check entry points behind FULL_CHECK_OK ([0121854](https://github.com/InfoSecJams/morphe-patches-pc/commit/012185485d15b2c181035bc466eb65b098084985))
+
 ## [1.3.12](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.11...v1.3.12) (2026-12-02)
 
 ### 🐛 Bug Fixes
