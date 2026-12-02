@@ -1,3 +1,9 @@
+## [1.3.15](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.14...v1.3.15) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **aviate:** treat Labs flag PUT completion as 204-success (O1/O2) ([74390f9](https://github.com/InfoSecJams/morphe-patches-pc/commit/74390f95077751637ca6b0e3ab01e60bf65ab62d))
+
 ## [1.3.14](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.13...v1.3.14) (2026-12-02)
 
 ### 🐛 Bug Fixes
