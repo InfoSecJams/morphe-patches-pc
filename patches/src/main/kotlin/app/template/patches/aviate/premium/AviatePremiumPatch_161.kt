@@ -36,6 +36,8 @@
  *   L2 0x6806BD  fn #10635 SharedTripCard -> always TripCardCompact
  *   M  0x65B9D0  fn #10129 canChangeLabsFeature -> always true (Labs switches)
  *   N1/N2        fn #9592  add-flight date picker past window stretched x24
+ *   O1/O2        fn #25208 setLabsEnabled fetch completion -> treat every
+ *                server response as a successful 204 (Labs switches stick)
  *
  * Former site A (hasFeatureAccess/hasFeatureFlag stub @0x556C8E forced true)
  * was REMOVED: force-enabling every flag switched on experimental wrappers
@@ -192,3 +194,30 @@ val manualAddPastWindowA_161 =
 val manualAddPastWindowB_161 =
     "6C 17 17 19 8C 00 00 5C 26 05 21 00 18 00 26 50 17 00 86 17" to
     "6C 17 17 19 8C 00 00 A0 98 7B 21 00 18 00 26 50 17 00 86 17"
+
+// ===== Sites O1/O2: Labs toggle PUT /flags/ completion (async helper fn @0x8DBB9F,
+// driven by the setLabsEnabled closure #25208) =====
+// Toggling a Labs feature PUTs /flags/<key>; the completion state then does
+//   if (!resp.ok) throw Error('Could not update Labs feature (' + status + ')')
+//   commitCallback(); if (resp.status !== 204) parseFlagEntry(resp.json())
+// For Pro-gated keys the server answers 403, so the throw lands in the
+// caller's catch which rolls the optimistic switch back and toasts - the
+// switch flashes on and instantly reverts. Two length-preserving edits make
+// ANY response behave like a genuine 204 OK:
+//   O1 @ fn offset 0x0231 (abs 0x8DBDD0): GetById r8, r7, 'ok'
+//       -> LoadConstTrue r8 + 4x AsyncBreakCheck (1-byte) padding.
+//   O2 @ fn offset 0x0296 (abs 0x8DBE35): GetByIdShort r9, r7, 'status'
+//       -> LoadConstUInt8 r9, 204 + 2x AsyncBreakCheck padding.
+// The commit callback (env slot 10, fed the auth session generation) still
+// runs exactly as on a real success, the generator terminates via the normal
+// state-5 -> done:true path, and parseFlagEntry is never reached on error
+// bodies. Non-Pro keys already succeed server-side; for them only the
+// redundant parseFlagEntry call is skipped. Patterns include surrounding
+// context for uniqueness (each verified to occur exactly once).
+val labsFlagOkAlways_161 =
+    "3B 07 07 04 45 08 07 09 00 83 3B 07 01 04 B0 40 08" to
+    "3B 07 07 04 95 08 7E 7E 7E 7E 3B 07 01 04 B0 40 08"
+
+val labsFlagStatus204_161 =
+    "3B 07 07 04 44 09 07 06 C0 8B 07 CC D3 52 09 07" to
+    "3B 07 07 04 8B 09 CC 7E 7E 8B 07 CC D3 52 09 07"
