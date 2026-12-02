@@ -204,3 +204,75 @@ object VerifySignatureMatchesFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     parameters = listOf("Ljava/lang/String;"),
 )
+
+// v1.3.13: initializeLicenseCheck()V has ZERO Java callers — like
+// verifySignatureMatches it is a JNI entry point invoked directly by
+// libpairipcore. It is the ONE remaining trigger of the "Get this app from
+// Play" paywall: with licenseCheckState == CHECK_REQUIRED it either runs the
+// local installer check or binds the Google Play licensing service
+// (initiateFreshLicensingServiceConnection) — and the Play service's verdict
+// (rendered via PendingIntent by the Play Store app itself) is what pops the
+// paywall, completely outside the APK. Replacing its body with
+// "licenseCheckState = FULL_CHECK_OK; return" both severs the Play round-trip
+// and leaves the state sane for any other JNI reader.
+object InitializeLicenseCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "initializeLicenseCheck",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    parameters = listOf(),
+)
+
+// v1.3.13: handleTrialEnd()V also has no Java callers (JNI/reachable from the
+// VM). It sets licenseCheckState back to CHECK_REQUIRED and opens a FRESH
+// Play licensing service connection — a second life for the paywall. Kill it.
+object HandleTrialEndFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "handleTrialEnd",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PROTECTED),
+    parameters = listOf(),
+)
+
+// v1.3.13: the single choke point that binds the Google Play licensing
+// service (all five call sites are inside LicenseClient). Neutering it makes
+// a Play round-trip — and therefore a Play-rendered paywall — impossible,
+// regardless of which entry point (Java or JNI) is used.
+object InitiateFreshLicensingServiceConnectionFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "initiateFreshLicensingServiceConnection",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PRIVATE),
+    parameters = listOf("Z"),
+)
+
+// v1.3.13: validates the JWS signature of the Play licensing service response
+// (public static, so potentially JNI-reachable too). With the service never
+// bound this is unreachable, but neutering it costs nothing and removes the
+// last code path that can raise a LicenseCheckException.
+object ValidateResponseFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseResponseHelper;",
+    name = "validateResponse",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Landroid/os/Bundle;", "Ljava/lang/String;"),
+)
+
+// v1.3.13: LicenceActivity self-termination helpers — belt and braces so the
+// license activity can never close the app even if some unforeseen path
+// reaches it.
+object CloseAppFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "closeApp",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PRIVATE),
+    parameters = listOf(),
+)
+
+object ExitAppFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "exitApp",
+    returnType = "V",
+    accessFlags = listOf(AccessFlags.PROTECTED),
+    parameters = listOf(),
+)

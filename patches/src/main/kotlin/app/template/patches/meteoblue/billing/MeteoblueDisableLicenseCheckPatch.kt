@@ -103,6 +103,48 @@ val meteoblueDisableLicenseCheckPatch = bytecodePatch(
         // no-op. Force it to true so the native integrity check passes.
         VerifySignatureMatchesFingerprint.method.returnEarly(true)
 
+        // ── v1.3.13 — seal the LAST surviving trigger ─────────────────────
+        // initializeLicenseCheck()V has ZERO Java callers: it is a JNI entry
+        // point invoked directly by libpairipcore (same pattern as
+        // verifySignatureMatches). With licenseCheckState == CHECK_REQUIRED
+        // it BINDS the Google Play licensing service, whose verdict arrives
+        // asynchronously and is rendered by the Play Store app itself via a
+        // PendingIntent — a surface no amount of Java-side no-ops can touch.
+        // Replace the body with:
+        //     licenseCheckState = FULL_CHECK_OK;
+        //     return;
+        // which both severs the Play round-trip at its source and leaves the
+        // state enum sane for any other JNI reader (e.g. checkTrialStatus).
+        InitializeLicenseCheckFingerprint.method.addInstructions(
+            0,
+            """
+                sget-object v0, Lcom/pairip/licensecheck/LicenseClient${'$'}LicenseCheckState;->FULL_CHECK_OK:Lcom/pairip/licensecheck/LicenseClient${'$'}LicenseCheckState;
+
+                sput-object v0, Lcom/pairip/licensecheck/LicenseClient;->licenseCheckState:Lcom/pairip/licensecheck/LicenseClient${'$'}LicenseCheckState;
+
+                return-void
+            """.trimIndent(),
+        )
+
+        // handleTrialEnd()V (also JNI-reachable) resets the state to
+        // CHECK_REQUIRED and opens a FRESH Play licensing connection — a
+        // second life for the paywall. Kill it.
+        HandleTrialEndFingerprint.method.returnEarly()
+
+        // The single choke point that binds the Play licensing service (all
+        // five call sites are inside LicenseClient). With it neutered, a Play
+        // round-trip — and thus a Play-rendered paywall — is impossible no
+        // matter which entry point (Java or JNI) is used.
+        InitiateFreshLicensingServiceConnectionFingerprint.method.returnEarly()
+
+        // Response validation of the (now never-arriving) Play verdict; also
+        // public static, i.e. potentially JNI-reachable. Cheap insurance.
+        ValidateResponseFingerprint.method.returnEarly()
+
+        // LicenseActivity can never terminate the app, whatever happens.
+        CloseAppFingerprint.method.returnEarly()
+        ExitAppFingerprint.method.returnEarly()
+
         // ── Java-side LicenseClient remediation chain ─────────────────────
         // Entry point: never contact the Google Play licensing service.
         CheckLicenseFingerprint.method.returnEarly()
