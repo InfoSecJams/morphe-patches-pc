@@ -1,3 +1,9 @@
+## [1.3.16](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.15...v1.3.16) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **pocketcasts-wear:** repair VerifyError crash on launch — wrong register range and unresolvable j$/time refs ([a645107](https://github.com/InfoSecJams/morphe-patches-pc/commit/a6451078ad2d622f15d3c0372b7a33d3d7554dc7))
+
 ## [1.3.15](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.14...v1.3.15) (2026-12-02)
 
 ### 🐛 Bug Fixes
