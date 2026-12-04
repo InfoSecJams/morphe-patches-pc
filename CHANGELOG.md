@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.17...v1.4.0) (2026-12-04)
+
+### ✨ New Features
+
+* **pocketcasts:** retarget phone patch to 8.26.1 (versionCode 9473) ([8414c21](https://github.com/InfoSecJams/morphe-patches-pc/commit/8414c21823e1a74ae1537451f062349a0d176291))
+
 ## [1.3.17](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.16...v1.3.17) (2026-12-04)
 
 ### 🐛 Bug Fixes
