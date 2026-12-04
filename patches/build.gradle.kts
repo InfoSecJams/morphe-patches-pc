@@ -2,7 +2,7 @@ group = "app.rushiranpise.morphe-patches"
 
 patches {
     about {
-        name = "Doom's Morphe Patches"
+        name = "Re-Doom"
         description = "New mask, same task. All patches answer to Doom."
         source = "https://github.com/rushiranpise/morphe-patches"
         author = "rushiranpise"

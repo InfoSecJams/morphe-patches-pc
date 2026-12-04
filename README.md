@@ -2,7 +2,7 @@
 <img src="patches-bundle.png" width="190">
 </p>
 
-# 👋🧩 Doom's Morphe Patches
+# 👋🧩 Re-Doom
 <p align="center">
 
 ![GitHub Release](https://img.shields.io/github/v/release/rushiranpise/morphe-patches?style=for-the-badge)
