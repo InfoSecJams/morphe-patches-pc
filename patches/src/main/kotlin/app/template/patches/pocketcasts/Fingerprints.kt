@@ -4,7 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// Verified against Pocket Casts 8.26 (versionCode 9472).
+// Verified against Pocket Casts 8.26.1 (versionCode 9473).
 
 private const val SUBSCRIPTION_TIER = "Lau/com/shiftyjelly/pocketcasts/payment/SubscriptionTier;"
 

@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-// Verified against Pocket Casts 8.26 (versionCode 9472). See Fingerprints.kt
+// Verified against Pocket Casts 8.26.1 (versionCode 9473). See Fingerprints.kt
 // for the reasoning behind each match strategy and which identifiers are
 // obfuscated.
 //

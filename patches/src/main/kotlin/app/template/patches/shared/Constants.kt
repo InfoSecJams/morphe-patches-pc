@@ -1239,7 +1239,7 @@ val POCKET_CASTS_COMPATIBILITY = Compatibility(
         packageName = "au.com.shiftyjelly.pocketcasts",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF43E37,
-        targets = listOf(AppTarget(version = "8.26", versionCode = 9472))
+        targets = listOf(AppTarget(version = "8.26.1", versionCode = 9473))
     )
 
 // The Wear OS app shares the phone app's package name but ships its own APK
