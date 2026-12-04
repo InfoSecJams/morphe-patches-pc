@@ -3,7 +3,7 @@ package app.template.patches.pocketcasts.wear
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.template.patches.shared.Constants.POCKET_CASTS_COMPATIBILITY
+import app.template.patches.shared.Constants.POCKET_CASTS_WEAR_COMPATIBILITY
 import app.template.patches.shared.clearBody
 
 // Verified against Pocket Casts Wear OS 8.26w (versionCode 109472).
@@ -25,7 +25,7 @@ val wearUnlockPlusPatch = bytecodePatch(
     description = "Unlocks Pocket Casts Patron yearly feature checks for Wear OS.",
     default = true,
 ) {
-    compatibleWith(POCKET_CASTS_COMPATIBILITY)
+    compatibleWith(POCKET_CASTS_WEAR_COMPATIBILITY)
 
     execute {
         val platformType = resolveAndroidPlatformType()

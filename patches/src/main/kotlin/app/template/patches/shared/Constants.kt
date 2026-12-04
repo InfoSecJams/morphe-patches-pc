@@ -1242,6 +1242,19 @@ val POCKET_CASTS_COMPATIBILITY = Compatibility(
         targets = listOf(AppTarget(version = "8.26", versionCode = 9472))
     )
 
+// The Wear OS app shares the phone app's package name but ships its own APK
+// (8.26w, versionCode 109472). Keeping the wear patch on the phone target made
+// it apply to the phone APK as well, where its fake Membership mapper breaks
+// the "Refresh now" data sync — each patch must only be offered for its own
+// APK.
+val POCKET_CASTS_WEAR_COMPATIBILITY = Compatibility(
+        name = "Pocket Casts (Wear OS)",
+        packageName = "au.com.shiftyjelly.pocketcasts",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0xF43E37,
+        targets = listOf(AppTarget(version = "8.26w", versionCode = 109472))
+    )
+
 val PODSLINK_COMPATIBILITY = Compatibility(
         name = "PodsLink",
         packageName = "net.podslink",
