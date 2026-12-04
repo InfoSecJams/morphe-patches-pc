@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.16",
+  "version": "1.3.17",
   "patches": [
     {
       "name": "AAAD Premium",
@@ -4135,19 +4135,19 @@
       "compatiblePackages": [
         {
           "packageName": "au.com.shiftyjelly.pocketcasts",
-          "name": "Pocket Casts",
+          "name": "Pocket Casts (Wear OS)",
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#F43E37",
           "signatures": null,
           "targets": [
             {
-              "version": "8.26",
+              "version": "8.26w",
               "versionCodes": {
-                "ARM64_V8A": 9472,
-                "ARMEABI_V7A": 9472,
-                "X86_64": 9472,
-                "X86": 9472
+                "ARM64_V8A": 109472,
+                "ARMEABI_V7A": 109472,
+                "X86_64": 109472,
+                "X86": 109472
               },
               "isExperimental": false,
               "minSdk": null,

@@ -1,1 +1,1 @@
-32192f18680a1efd3c733db0fa64fc8cdb14a7225afe88149b647515c4104585  patches/build/libs/patches-1.3.16.mpp
+0120b0715c83aa0d7a4b253f744d0ec2ea23cb1bbedbbd6b258543b89d261e4d  patches/build/libs/patches-1.3.17.mpp

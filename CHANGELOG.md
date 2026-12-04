@@ -1,3 +1,9 @@
+## [1.3.17](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.16...v1.3.17) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **pocketcasts:** stop faking the server membership mapper — restores "Refresh now" ([9ba526f](https://github.com/InfoSecJams/morphe-patches-pc/commit/9ba526f731a14435e07a9112a300d738ab31691a))
+
 ## [1.3.16](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.15...v1.3.16) (2026-12-04)
 
 ### 🐛 Bug Fixes
