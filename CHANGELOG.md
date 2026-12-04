@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.4.0...v1.5.0) (2026-12-04)
+
+### ✨ New Features
+
+* **pocketcasts-wear:** retarget wear patch to 8.26.1w (versionCode 109473) ([0baa7ad](https://github.com/InfoSecJams/morphe-patches-pc/commit/0baa7ad55e35eb3b7e2959f98af11969d7f389ad))
+
 ## [1.4.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.3.17...v1.4.0) (2026-12-04)
 
 ### ✨ New Features
