@@ -11,6 +11,14 @@ import app.template.patches.shared.clearBody
 // SubscriptionStatusResponse -> Membership mapper; the old status enum was
 // removed in 8.26w, so unlike the smartphone patch there is no status method
 // to force.
+//
+// IMPORTANT: unlike the smartphone app, the Wear app is NOT desugared (min
+// API 26) and contains no Lj$/time/* classes — java.time types must be
+// referenced as Ljava/time/..., and the 7-param Subscription constructor
+// (Tier, Cycle, platform, Instant, Z, I, Z) needs invoke-direct/range
+// {v1 .. v8} (this + 7 args = 8 register slots). Using the smartphone
+// patch's Lj$/time/Instant or a short range causes a VerifyError at class
+// load and the app force-closes on launch.
 @Suppress("unused")
 val wearUnlockPlusPatch = bytecodePatch(
     name = "Unlock Patron (Wear OS)",
@@ -60,15 +68,15 @@ val wearUnlockPlusPatch = bytecodePatch(
                     sget-object v3, Lau/com/shiftyjelly/pocketcasts/payment/BillingCycle;->Yearly:Lau/com/shiftyjelly/pocketcasts/payment/BillingCycle;
                     sget-object v4, $platformType->Android:$platformType
                     const-wide v5, 0x3bb2cc5c000L
-                    invoke-static {v5, v6}, Lj${'$'}/time/Instant;->ofEpochMilli(J)Lj${'$'}/time/Instant;
+                    invoke-static {v5, v6}, Ljava/time/Instant;->ofEpochMilli(J)Ljava/time/Instant;
                     move-result-object v5
                     const/4 v6, 0x1
                     const/16 v7, 0x270f
                     const/4 v8, 0x1
-                    invoke-direct/range {v1 .. v7}, Lau/com/shiftyjelly/pocketcasts/models/type/Subscription;-><init>(Lau/com/shiftyjelly/pocketcasts/payment/SubscriptionTier;Lau/com/shiftyjelly/pocketcasts/payment/BillingCycle;${platformType}Lj${'$'}/time/Instant;ZIZ)V
+                    invoke-direct/range {v1 .. v8}, Lau/com/shiftyjelly/pocketcasts/models/type/Subscription;-><init>(Lau/com/shiftyjelly/pocketcasts/payment/SubscriptionTier;Lau/com/shiftyjelly/pocketcasts/payment/BillingCycle;${platformType}Ljava/time/Instant;ZIZ)V
                     new-instance v2, Ljava/util/ArrayList;
                     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
-                    invoke-direct {v0, v1, v5, v2}, Lau/com/shiftyjelly/pocketcasts/models/type/Membership;-><init>(Lau/com/shiftyjelly/pocketcasts/models/type/Subscription;Lj${'$'}/time/Instant;Ljava/util/List;)V
+                    invoke-direct {v0, v1, v5, v2}, Lau/com/shiftyjelly/pocketcasts/models/type/Membership;-><init>(Lau/com/shiftyjelly/pocketcasts/models/type/Subscription;Ljava/time/Instant;Ljava/util/List;)V
                     return-object v0
                 """.trimIndent(),
             )
