@@ -3,7 +3,7 @@ package app.template.patches.pocketcasts.wear
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// Verified against Pocket Casts Wear OS 8.26w (versionCode 109472).
+// Verified against Pocket Casts Wear OS 8.26.1w (versionCode 109473).
 // As of 8.26w the old Membership status enum ("Paid"/"Unsigned"/"Free"/
 // "Unknown") no longer exists — feature gating is done exclusively through
 // Membership.hasFeature() and the SubscriptionStatusResponse -> Membership
@@ -14,18 +14,24 @@ private const val SUBSCRIPTION_TIER = "Lau/com/shiftyjelly/pocketcasts/payment/S
 // Membership.<obfuscated method>(<obfuscated param>)Z — checks whether a
 // specific feature is included in the account's membership. Deliberately
 // does not match on the parameter type (an internal, obfuscated feature-flag
-// type) because it changes between builds. The single-obfuscated-param
-// boolean method is otherwise unique on this class.
+// type) because it changes between builds. The single-object-param boolean
+// methods on this class are the feature check AND the generated
+// `equals(Ljava/lang/Object;)Z`; equals overrides Object so it is never
+// obfuscated — excluding it by name is stable across builds, and the
+// remaining const-1 requirement (the feature check's return-true literal,
+// which equals also contains via its `this === other` fast path) leaves the
+// feature check as the unique match.
 val MembershipHasFeatureFingerprint = Fingerprint(
     definingClass = "Lau/com/shiftyjelly/pocketcasts/models/type/Membership;",
     returnType = "Z",
     parameters = listOf("L"),
 
     custom = { method, _ ->
-        method.implementation?.instructions?.any {
-            it.opcode == com.android.tools.smali.dexlib2.Opcode.CONST_4 &&
-                (it as? com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction)?.narrowLiteral == 1
-        } ?: false
+        method.name != "equals" &&
+            method.implementation?.instructions?.any {
+                it.opcode == com.android.tools.smali.dexlib2.Opcode.CONST_4 &&
+                    (it as? com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction)?.narrowLiteral == 1
+            } ?: false
     },
 )
 

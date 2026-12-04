@@ -6,7 +6,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.POCKET_CASTS_WEAR_COMPATIBILITY
 import app.template.patches.shared.clearBody
 
-// Verified against Pocket Casts Wear OS 8.26w (versionCode 109472).
+// Verified against Pocket Casts Wear OS 8.26.1w (versionCode 109473).
 // Feature gating on the Wear app goes through Membership.hasFeature() and the
 // SubscriptionStatusResponse -> Membership mapper; the old status enum was
 // removed in 8.26w, so unlike the smartphone patch there is no status method

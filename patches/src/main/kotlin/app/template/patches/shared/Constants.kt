@@ -1252,7 +1252,7 @@ val POCKET_CASTS_WEAR_COMPATIBILITY = Compatibility(
         packageName = "au.com.shiftyjelly.pocketcasts",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF43E37,
-        targets = listOf(AppTarget(version = "8.26w", versionCode = 109472))
+        targets = listOf(AppTarget(version = "8.26.1w", versionCode = 109473))
     )
 
 val PODSLINK_COMPATIBILITY = Compatibility(
