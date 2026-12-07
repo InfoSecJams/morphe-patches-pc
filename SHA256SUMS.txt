@@ -1,1 +1,1 @@
-b7e8ae879205b5433cddbc8afdf5b110df0143436303c886678870d320c97edf  patches/build/libs/patches-1.5.1.mpp
+d4f7c1d7d5b14d49a4b8ede1bd8b251a9590ad817dff261c4700b8c1d99752af  patches/build/libs/patches-1.5.2.mpp

@@ -1,3 +1,9 @@
+## [1.5.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.1...v1.5.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **aviate:** no-op the Labs auth-generation wipe listener (site P) ([930d1a4](https://github.com/InfoSecJams/morphe-patches-pc/commit/930d1a46651b0d14aa5a9a9c625aa30540c11947)), closes [#26419](https://github.com/InfoSecJams/morphe-patches-pc/issues/26419)
+
 ## [1.5.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.0...v1.5.1) (2026-12-07)
 
 ### 🐛 Bug Fixes
