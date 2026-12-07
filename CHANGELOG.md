@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.0...v1.5.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **aviate:** resolve setLabsEnabled to the requested value, not the server re-read (O3) ([75c6f36](https://github.com/InfoSecJams/morphe-patches-pc/commit/75c6f36e070a76a038c36956d926fbd66bda9e60))
+
 ## [1.5.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.4.0...v1.5.0) (2026-12-04)
 
 ### ✨ New Features
