@@ -1,3 +1,9 @@
+## [1.5.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.2...v1.5.3) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **aviate:** skip the Labs toggle's post-commit server refresh so the switch sticks (site S) ([9297d2a](https://github.com/InfoSecJams/morphe-patches-pc/commit/9297d2ab6d70de7222042ba41e19ce2111cc7fd5))
+
 ## [1.5.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.1...v1.5.2) (2026-12-07)
 
 ### 🐛 Bug Fixes
