@@ -36,8 +36,12 @@
  *   L2 0x6806BD  fn #10635 SharedTripCard -> always TripCardCompact
  *   M  0x65B9D0  fn #10129 canChangeLabsFeature -> always true (Labs switches)
  *   N1/N2        fn #9592  add-flight date picker past window stretched x24
- *   O1/O2        fn #25208 setLabsEnabled fetch completion -> treat every
- *                server response as a successful 204 (Labs switches stick)
+ *   O1/O2/O3     fn #25208/#29005 setLabsEnabled -> treat every server
+ *                response as a successful 204 AND resolve to the requested
+ *                value instead of the post-write server re-read (Labs
+ *                switches stick; v1.3.15 shipped O1/O2 only, which was not
+ *                enough - the generator's final value is a GET /flags re-read
+ *                that stays false for Pro-gated keys)
  *
  * Former site A (hasFeatureAccess/hasFeatureFlag stub @0x556C8E forced true)
  * was REMOVED: force-enabling every flag switched on experimental wrappers
@@ -221,3 +225,32 @@ val labsFlagOkAlways_161 =
 val labsFlagStatus204_161 =
     "3B 07 07 04 44 09 07 06 C0 8B 07 CC D3 52 09 07" to
     "3B 07 07 04 8B 09 CC 7E 7E 8B 07 CC D3 52 09 07"
+
+// O3 @ fn offset 0x006A (abs 0x8DBC09), async generator fn #29005 @0x8DBB9F
+// (1358 bytes, the body of setLabsEnabled). The 0x28d "commit callback" is
+// actually assertSession; the awaited call at 0x2f8 is a GET /flags re-read
+// (getValues, module env5[0]). The generator's FINAL resolved value is the
+// server truth of the re-read:
+//   state 5 body (0x62): LoadFromEnvironment r7, r1, 4   (locals env)
+//                        LoadFromEnvironment r7, r7, 0   (flag key)
+//                        GetByVal           r9, r0, r7   (flags[key])
+//                        LoadConstTrue      r7; StrictEq r10, r9, r7
+// i.e. "does the server now report the flag enabled". For Pro-gated keys the
+// server never persisted, so even with O1/O2 the helper resolves FALSE. The
+// Labs toggle handler then calls applyFeatureFlagState(flag, false, ctx),
+// which DELETES the key from the entitlement snapshot's featureFlags set
+// (switch reverts) and throws 'Could not persist Labs feature state' ->
+// 'screens.labs.update_failed' toast + optimistic rollback.
+// Fix: resolve to the REQUESTED value instead of server truth. env1[1] is the
+// captured `value` argument (prologue state 0 copies env1[0..2] into the
+// locals env slots 0..2 and never reassigns env1[0..2]):
+//   GetByVal r9, r0, r7  (5D 09 00 07) -> LoadFromEnvironment r9, r1, 1
+// Same length (4 bytes). Enable -> true (applyFeatureFlagState adds the key,
+// handler passes, switch sticks); disable -> false (key deleted, correct).
+// Unconditional LoadConstTrue would corrupt disable (it would re-ADD the key).
+// Both Labs handlers (two setLabsEnabled call sites in screens.labs) share
+// this one helper, so one edit covers both. Pattern spans the 18 bytes from
+// 0x62 through the StrictEq and occurs exactly once.
+val labsFlagResolveRequested_161 =
+    "3B 07 01 04 3B 07 07 00 5D 09 00 07 95 07 17 0A 09 07" to
+    "3B 07 01 04 3B 07 07 00 3B 09 01 01 95 07 17 0A 09 07"
