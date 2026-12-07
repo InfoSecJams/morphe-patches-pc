@@ -128,7 +128,8 @@ private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     labsFlagOkAlways_161,
     labsFlagStatus204_161,
     labsFlagResolveRequested_161,
-    labsAuthWipeNoop_161
+    labsAuthWipeNoop_161,
+    labsToggleRefreshSkip_161
 )
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====

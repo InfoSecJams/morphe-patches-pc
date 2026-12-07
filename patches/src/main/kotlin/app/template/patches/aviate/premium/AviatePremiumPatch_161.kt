@@ -280,3 +280,26 @@ val labsFlagResolveRequested_161 =
 val labsAuthWipeNoop_161 =
     "34 02 00 3B 04 02 11 44 03 04 00 37 2E 03 03 4A 04 03 00 37 00 3B 04 02 07 93 00 08 03 00 00 6E 03 04 00 03 3B 04 02 0B 3D 03 48 03 03 01 22 00 86 05 03 02 10 07 05 6B 03 03 01 88 03 05 03 6E 03 04 00 03 3B 03 02 0D 94 01 6E 03 03 00 01 3B 03 02 0F 6E 03 03 00 01 3B 03 02 09 96 01 6E 03 03 00 01 3B 03 02 08 6E 03 03 00 01 34 03 01 3B 04 03 00 3B 03 03 01 5E 03 03 0F 6E 03 04 00 03 44 03 03 03 80 44 03 03 04 F0 B2 0B 03 3B 02 02 12 6C 02 02 00 76 00" to
     "93 00 76 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 89 02 01"
+
+// S @ generator #29246 (the Labs screen toggle driver, 2499 bytes @0x008F0F93),
+// post-commit block at +0x288..+0x299. Device test of P (v1.5.2) still showed
+// Radar reverting immediately. Root cause: after the commit succeeds, the
+// generator re-asserts the requested value into labsItems
+// (setLabsItems(items.map(#30500)) - the Call2 kept in the pattern), then loads
+// the Labs refresh callback (env13[18] -> #26417: await
+// featureFlagsApi.getLabs(); setLabsItems(serverItems)) and YIELDS that
+// promise. The server re-read returns enabled=false for Pro-gated keys
+// (server-side non-persistence), so labsItems is clobbered the moment the
+// flow finishes: O3 fixed the re-read INSIDE setLabsEnabled, P removed the
+// auth-generation WIPE listener, but this UI-level refresh was still live.
+// Fix: replace the refresh fetch+call (LoadFromEnvironment r21, env13, 18;
+// Call1 r22 = r21(undefined)) with LoadConstUndefined r22 plus LoadConstFalse
+// r0 padding. The generator then yields undefined, the async driver resolves
+// immediately, the cleanup (env13[19](flag,false) -> flagsSet.delete) runs,
+// and the post-commit optimistic value sticks. Server truth is still re-synced
+// when the Labs screen next mounts (useEffect #19866 -> #26417), so the stale
+// window is bounded and matches the P rationale (stale Labs state across a
+// generation bump is harmless). 13-byte pattern verified unique.
+val labsToggleRefreshSkip_161 =
+    "6E 16 17 13 16 3B 15 15 12 6C 16 15 13" to
+    "6E 16 17 13 16 93 16 96 00 96 00 96 00"
