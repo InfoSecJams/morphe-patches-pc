@@ -254,3 +254,29 @@ val labsFlagStatus204_161 =
 val labsFlagResolveRequested_161 =
     "3B 07 01 04 3B 07 07 00 5D 09 00 07 95 07 17 0A 09 07" to
     "3B 07 01 04 3B 07 07 00 3B 09 01 01 95 07 17 0A 09 07"
+
+// P @ fn #26419 (151 bytes, 1 param) @0x0087B3BE - the Labs screen's
+// subscribeAuthSessionGeneration listener (closure #26419, created in the
+// Labs screen's useEffect #19864). Device test of O3 (v1.5.1) showed the
+// toggle commit now succeeds (no toast), but ~1s later the switch silently
+// reverts. Cause: this listener fires on ANY auth-session-generation bump
+// (advanceAuthSessionGeneration - e.g. the session-owner validator's
+// 'quarantined_unproven_owner' path, which the toggle's network activity can
+// trigger) and WIPES all Labs state:
+//   genRef.current++; setLabsItems([]); setFlagsSet(new Set());
+//   setX(null); setY(null); setZ(false); ...
+//   if (fetchWrapper.token) refreshLabs();   // re-syncs server truth = OFF
+// Since the switch value is flagsSet.has(flag), the wipe + server re-sync is
+// the revert. The toggle handler itself commits AFTER its awaited refresh,
+// so only this listener can revert post-commit.
+// Fix: no-op the whole listener. Legit auth changes are covered because the
+// Labs screen re-fetches on mount (useEffect #19866) and unmounts on logout;
+// keeping stale Labs state across a generation bump is harmless here and is
+// strictly better than having every toggle silently undone.
+// Replacement: LoadConstUndefined r0; Ret r0, padded with complete
+// instructions (LoadConstFalse r0 x72 + LoadParam r2,1) to keep hermes-dec
+// instruction-aligned. Whole 151-byte body used as the pattern (verified
+// unique; the 16-byte prefix is unique but ends mid-instruction).
+val labsAuthWipeNoop_161 =
+    "34 02 00 3B 04 02 11 44 03 04 00 37 2E 03 03 4A 04 03 00 37 00 3B 04 02 07 93 00 08 03 00 00 6E 03 04 00 03 3B 04 02 0B 3D 03 48 03 03 01 22 00 86 05 03 02 10 07 05 6B 03 03 01 88 03 05 03 6E 03 04 00 03 3B 03 02 0D 94 01 6E 03 03 00 01 3B 03 02 0F 6E 03 03 00 01 3B 03 02 09 96 01 6E 03 03 00 01 3B 03 02 08 6E 03 03 00 01 34 03 01 3B 04 03 00 3B 03 03 01 5E 03 03 0F 6E 03 04 00 03 44 03 03 03 80 44 03 03 04 F0 B2 0B 03 3B 02 02 12 6C 02 02 00 76 00" to
+    "93 00 76 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 89 02 01"
