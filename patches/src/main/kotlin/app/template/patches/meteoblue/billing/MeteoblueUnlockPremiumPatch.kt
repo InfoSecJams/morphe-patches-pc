@@ -110,37 +110,15 @@ val meteoblueUnlockPremiumPatch = bytecodePatch(
             """.trimIndent(),
         )
 
-        // Patch 2: qm7.m(product) (getStoreStateFlow) → always emit PurchasedOK
-        //
-        // Original: StateFlow<StoreState> backed by the billing client result
-        // Patched:  MutableStateFlow initialised to PurchasedOK(purchaseDate)
-        //
-        // a10(J) constructor takes a Long purchaseDate (epoch millis).
-        // Use 4102444800000L (2100-01-01 00:00:00 UTC) so the store screen shows
-        // "valid 1 year" from a future date rather than 31.12.1969 (Unix epoch 0).
-        // The app does not validate this value — it only checks instanceof a10.
-        //
-        // Method has .registers 3 (local v0, params p0/p1 = v1/v2). const-wide v1
-        // clobbers p0/p1, which is safe because we return immediately.
-        //
-        // Smali:
-        //   new-instance v0, La10;
-        //   const-wide v1, 0x3BA6A7A000L   # 4102444800000 ms = 2100-01-01 UTC
-        //   invoke-direct {v0, v1, v2}, La10;-><init>(J)V
-        //   invoke-static {v0}, Lew4;->a(Ljava/lang/Object;)Ldw4;
-        //   move-result-object v0
-        //   return-object v0
-        //
-        GetStoreStateFlowFingerprint.method.addInstructions(
-            0,
-            """
-                new-instance v0, La10;
-                const-wide v1, 0x3BA6A7A000L
-                invoke-direct {v0, v1, v2}, La10;-><init>(J)V
-                invoke-static {v0}, Lew4;->a(Ljava/lang/Object;)Ldw4;
-                move-result-object v0
-                return-object v0
-            """.trimIndent(),
-        )
+        // Patch 2 (REMOVED in v1.3.15): qm7.m(Lg20;)Lyk1; (getStoreStateFlow)
+        // is NOT a StoreState flow. Its upstream is the u10.E HashMap flow
+        // whose emissions flow into AppMainViewModel.k / StoreViewModel.e/f
+        // through nf branch-2 lambdas that `check-cast` to java.lang.Integer
+        // (AppMainViewModel ctor: of(x=2) → nf(?,2) → map { it != null }).
+        // Replacing it with a constant PurchasedOK StateFlow crashed with
+        // "ClassCastException: a10 cannot be cast to java.lang.Integer" as
+        // soon as the main view collected it. The store screen's purchase
+        // state comes from qm7.n → u10.e (patch 1) instead: StoreViewModel's
+        // cx4 lambda maps that flow with instanceof a10 → Boolean.
     }
 }

@@ -3,6 +3,7 @@ package app.template.patches.meteoblue.billing
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants
+import app.template.patches.shared.restorePairIpHolders
 
 // meteoblue Weather (com.meteoblue.droid) Cirrus Uncinus 3.1.8+
 //
@@ -60,6 +61,16 @@ val meteoblueStripPairipPatch = bytecodePatch(
     extendWith("meteoblue/pairip-hidden.dex")
 
     execute {
+        // 0. Restore the 1149 String holder values that only the native VM
+        //    used to populate (harvested from the unmodified Play-signed app:
+        //    helper app loads the original base.apk + split via a custom
+        //    PathClassLoader, runs StartupLauncher.launch() with the original
+        //    libpairipcore, then reflects all orphan fields; i81->g is null
+        //    in the original and is therefore left as the stub's null).
+        //    Without this the first holder reader NPEs
+        //    (WorkManagerInitializer.<clinit>).
+        restorePairIpHolders("meteoblue")
+
         // 1. Never run the native startup VM program.
         //
         // launch() is declared-synchronized; prepending return-void is safe

@@ -51,18 +51,32 @@ fun BytecodePatchContext.restorePairIpHolders(resourceDir: String) {
         bakeClinit(t, 1, body.toString())
         body.setLength(0)
     }
+    // Value column is Base64(utf-8). Holder strings legitimately contain
+    // quotes, backslashes, tabs and multi-line text, so they cannot be
+    // stored raw in the line-based TSV.
+    fun escSmali(s: String): String = s
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
     resource("depairip_strings.tsv").lineSequence().filter { it.isNotBlank() }.forEach { line ->
         if (line.startsWith("@")) { flushStrings(); type = line.substring(1) }
         else {
             val tab = line.indexOf('\t')
-            body.append("const-string v0, \"${line.substring(tab + 1)}\"\nsput-object v0, $type->${line.substring(0, tab)}:Ljava/lang/String;\n")
+            val value = String(Base64.getDecoder().decode(line.substring(tab + 1)))
+            body.append("const-string v0, \"${escSmali(value)}\"\nsput-object v0, $type->${line.substring(0, tab)}:Ljava/lang/String;\n")
         }
     }
     flushStrings()
 
-    resource("depairip_methods.tsv").lineSequence().filter { it.isNotBlank() }.forEach { line ->
-        val (t, rc, b64) = line.split('\t', limit = 3)
-        bakeClinit(t, rc.toInt(), String(Base64.getDecoder().decode(b64)))
+    val methods = object {}.javaClass.getResourceAsStream("/$resourceDir/depairip_methods.tsv")
+        ?.bufferedReader()?.readText()
+    if (methods != null) {
+        methods.lineSequence().filter { it.isNotBlank() }.forEach { line ->
+            val (t, rc, b64) = line.split('\t', limit = 3)
+            bakeClinit(t, rc.toInt(), String(Base64.getDecoder().decode(b64)))
+        }
     }
 }
 

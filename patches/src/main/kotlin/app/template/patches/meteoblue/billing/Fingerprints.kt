@@ -27,12 +27,14 @@ import com.android.tools.smali.dexlib2.AccessFlags
 //       Source of truth for the per-product purchase state. Returns the
 //       (cached) StateFlow from which EVERYTHING downstream is derived:
 //       qm7.a (isPurchased) maps it through g10/nf lambdas
-//       (instanceof a10 → Boolean) and qm7.m (getStoreStateFlow) wraps it
+//       (instanceof a10 → Boolean) and qm7.n (StoreViewModel) reads it
 //       for the store screen UI. Patching e() therefore unlocks both the
 //       premium gate and the store screen in one place.
 //   getStoreStateFlow(product) Flow<StoreState> → qm7.m(Lg20;)Lyk1;
-//       Reads the raw MutableStateFlow from the u10.E HashMap directly
-//       (NOT via e()), so it needs its own patch.
+//       NOT a StoreState flow despite the name: it reads the raw
+//       MutableStateFlow from the u10.E HashMap, whose emissions are
+//       Integer-mapped downstream (nf branch-2 check-cast Integer). Do NOT
+//       patch it with a StoreState value (see UnlockPremiumPatch note).
 //
 // NOTE: qm7.a itself is deliberately NOT patched — its declared return type
 // is the final class Lc20; (a synthetic cold-flow), and a dw4 returned from
