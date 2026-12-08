@@ -1,3 +1,9 @@
+## [1.5.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.3...v1.5.4) (2026-12-08)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** restore all PairIP string holders and drop the bad store-state injection ([b21963d](https://github.com/InfoSecJams/morphe-patches-pc/commit/b21963d0c42ff32ef46857310e9dca6223e40247))
+
 ## [1.5.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.2...v1.5.3) (2026-12-07)
 
 ### 🐛 Bug Fixes
