@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "patches": [
     {
       "name": "AAAD Premium",
@@ -942,12 +942,12 @@
           "signatures": null,
           "targets": [
             {
-              "version": "Cirrus Uncinus 3.1.9",
+              "version": "Cirrus Uncinus 3.1.12",
               "versionCodes": {
-                "ARM64_V8A": 27052,
-                "ARMEABI_V7A": 27052,
-                "X86_64": 27052,
-                "X86": 27052
+                "ARM64_V8A": 27055,
+                "ARMEABI_V7A": 27055,
+                "X86_64": 27055,
+                "X86": 27055
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3419,12 +3419,12 @@
           "signatures": null,
           "targets": [
             {
-              "version": "Cirrus Uncinus 3.1.9",
+              "version": "Cirrus Uncinus 3.1.12",
               "versionCodes": {
-                "ARM64_V8A": 27052,
-                "ARMEABI_V7A": 27052,
-                "X86_64": 27052,
-                "X86": 27052
+                "ARM64_V8A": 27055,
+                "ARMEABI_V7A": 27055,
+                "X86_64": 27055,
+                "X86": 27055
               },
               "isExperimental": false,
               "minSdk": null,
@@ -5891,12 +5891,12 @@
           "signatures": null,
           "targets": [
             {
-              "version": "Cirrus Uncinus 3.1.9",
+              "version": "Cirrus Uncinus 3.1.12",
               "versionCodes": {
-                "ARM64_V8A": 27052,
-                "ARMEABI_V7A": 27052,
-                "X86_64": 27052,
-                "X86": 27052
+                "ARM64_V8A": 27055,
+                "ARMEABI_V7A": 27055,
+                "X86_64": 27055,
+                "X86": 27055
               },
               "isExperimental": false,
               "minSdk": null,

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-08T20:45:16",
-  "description": "## [1.5.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.3...v1.5.4) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* **meteoblue:** restore all PairIP string holders and drop the bad store-state injection ([b21963d](https://github.com/InfoSecJams/morphe-patches-pc/commit/b21963d0c42ff32ef46857310e9dca6223e40247))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.5.4/patches-1.5.4.mpp",
+  "created_at": "2026-12-11T20:09:21",
+  "description": "## [1.5.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.4...v1.5.5) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **meteoblue:** support Cirrus Uncinus 3.1.12 and skip the stock fresh-install crash ([a589643](https://github.com/InfoSecJams/morphe-patches-pc/commit/a589643925f17d1febedd8a6bc36827d7cd0306b))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.5.5/patches-1.5.5.mpp",
   "signature_download_url": "",
-  "version": "1.5.4"
+  "version": "1.5.5"
 }

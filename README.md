@@ -93,7 +93,7 @@ Bug reports must include:
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.5.4](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.5.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**321 patches** across **228 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.5.5](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.5.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**321 patches** across **228 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -211,7 +211,7 @@ Bug reports must include:
 | 112 | [**MaterialPods**](PATCHES.md#materialpods-compryshedkomaterialpods) | 1 | `6.70` | [`com.pryshedko.materialpods`](https://play.google.com/store/apps/details?id=com.pryshedko.materialpods) |
 | 113 | [**MEGA**](PATCHES.md#mega-megaprivacyandroidapp) | 1 | `16.12(262370820)(dcdf0a7f27)` | [`mega.privacy.android.app`](https://play.google.com/store/apps/details?id=mega.privacy.android.app) |
 | 114 | [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 13 | `576.0.0.47.92` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
-| 115 | [**meteoblue Weather**](PATCHES.md#meteoblue-weather-commeteobluedroid) | 3 | `Cirrus Uncinus 3.1.9` | [`com.meteoblue.droid`](https://play.google.com/store/apps/details?id=com.meteoblue.droid) |
+| 115 | [**meteoblue Weather**](PATCHES.md#meteoblue-weather-commeteobluedroid) | 3 | `Cirrus Uncinus 3.1.12` | [`com.meteoblue.droid`](https://play.google.com/store/apps/details?id=com.meteoblue.droid) |
 | 116 | [**MigraConnect**](PATCHES.md#migraconnect-comtecsomigraconnect) | 1 | `2.8.2` | [`com.tecso.MigraConnect`](https://play.google.com/store/apps/details?id=com.tecso.MigraConnect) |
 | 117 | [**MikroTik Network Tools**](PATCHES.md#mikrotik-network-tools-khaprogmikrotik) | 1 | `279` | [`kha.prog.mikrotik`](https://play.google.com/store/apps/details?id=kha.prog.mikrotik) |
 | 118 | [**Minimal Widgets**](PATCHES.md#minimal-widgets-comjndappminimalwidgets) | 1 | `2.1.04` | [`com.jndapp.minimal.widgets`](https://play.google.com/store/apps/details?id=com.jndapp.minimal.widgets) |

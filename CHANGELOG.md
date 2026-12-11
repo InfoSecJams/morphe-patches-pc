@@ -1,3 +1,9 @@
+## [1.5.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.4...v1.5.5) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **meteoblue:** support Cirrus Uncinus 3.1.12 and skip the stock fresh-install crash ([a589643](https://github.com/InfoSecJams/morphe-patches-pc/commit/a589643925f17d1febedd8a6bc36827d7cd0306b))
+
 ## [1.5.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.3...v1.5.4) (2026-12-08)
 
 ### 🐛 Bug Fixes
