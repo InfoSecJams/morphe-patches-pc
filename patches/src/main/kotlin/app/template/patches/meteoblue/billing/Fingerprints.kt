@@ -3,79 +3,100 @@ package app.template.patches.meteoblue.billing
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// ── meteoblue Weather 3.1.9 (Cirrus Uncinus, versionCode 27052) ───────────────
+// ── meteoblue Weather 3.1.12 (Cirrus Uncinus, versionCode 27055) ──────────────
 //
 // Since 3.1.x the app ships fully R8-obfuscated (single classes.dex). The old
 // non-obfuscated names (BillingRepository, BillingDataSource, getStoreStateFlow,
 // kotlinx.coroutines.flow.FlowKt, ...) no longer exist. Obfuscation map
-// (verified against the 3.1.9 smali):
+// (verified against the 3.1.12 smali; R8 renames rotate between releases):
 //
-//   BillingRepository            → Lqm7;   (sole implementor of the
+//   BillingRepository            → Lv30;   (sole implementor of the
 //                                           non-obfuscated interface
 //                                           BillingRepositoryInterface)
-//   BillingDataSource (backing)  → Lu10;   (per-product StateFlows in the
-//                                           D/E HashMaps, keyed by product id)
-//   StoreState (sealed base)     → Lc10;   (field a:Z)
-//   StoreState.PurchasedOK       → La10;   (ctor <init>(J)V, purchaseDate)
-//   StoreState.NotPurchasedOK    → Lz00;   (singleton b)
-//   StateFlow / MutableStateFlow → Ldw4;   (factory Lew4;->a(Object)Ldw4;)
-//   Flow                         → Lyk1;
-//   PurchasableProduct           → Lg20;   (AD_FREE_SUBSCRIPTION constant)
+//   BillingDataSource (backing)  → Lh30;   (per-product StateFlow cache in the
+//                                           h LinkedHashMap, keyed by product id;
+//                                           BillingClient in field b)
+//   StoreState (sealed base)     → La30;   (abstract, boolean field a)
+//   StoreState.PurchasedOK       → Ly20;   (ctor <init>(J)V, purchaseDate —
+//                                           the state the premium gate checks)
+//   StoreState.NotPurchasedOK    → Lx20;   (singleton)
+//   StoreState.BillingError      → Ls20;   (ctor <init>(String) message;
+//                                           error singletons Lt20;/Lu20;/Lv20;,
+//                                           abstract base Lz20;)
+//   MutableStateFlow impl        → Lc65;   (factory Ld65;->a(Object)Lc65;)
+//   StateFlow (w/ scope)         → Lea4;   (StateFlow interface La65;)
+//   Flow                         → Lfn1;
+//   PurchasableProduct           → Lx30;   (enum; sole constant a = AD_FREE)
 //
-// BillingDataSource method → u10 method (3.1.9):
-//   getStateFlow(product) StateFlow<StoreState> → u10.e(Lg20;)Lbw4;
+//   NOTE: the r20/q20(Verified(Set))/o20/p20 hierarchy is a SEPARATE
+//   entitlement state machine (user-level state, not the billing gate);
+//   it is NOT part of the purchase flow and must not be patched.
+//
+// BillingDataSource method → h30 method (3.1.12):
+//   getStateFlow(product) StateFlow<StoreState> → h30.a(Lx30;)La65;
 //       Source of truth for the per-product purchase state. Returns the
 //       (cached) StateFlow from which EVERYTHING downstream is derived:
-//       qm7.a (isPurchased) maps it through g10/nf lambdas
-//       (instanceof a10 → Boolean) and qm7.n (StoreViewModel) reads it
-//       for the store screen UI. Patching e() therefore unlocks both the
-//       premium gate and the store screen in one place.
-//   getStoreStateFlow(product) Flow<StoreState> → qm7.m(Lg20;)Lyk1;
-//       NOT a StoreState flow despite the name: it reads the raw
-//       MutableStateFlow from the u10.E HashMap, whose emissions are
-//       Integer-mapped downstream (nf branch-2 check-cast Integer). Do NOT
-//       patch it with a StoreState value (see UnlockPremiumPatch note).
+//       v30.a (isPurchased) awaits its first emission via the t30/q30 cold
+//       flow (instanceof q20 → ownedProducts.contains(productId) → Boolean)
+//       and v30.g (StoreViewModel read) combines it for the store screen UI.
+//       Patching a() therefore unlocks both the premium gate and the store
+//       screen in one place — exactly like 3.1.9's u10.e.
+//   NOTE (v1.3.15 analog): v30.b (the 3.1.9 qm7.b analog) builds its purchase
+//       snapshot via the c30 coroutines calling h30.d(...) directly (BillingClient
+//       query) — it never routes through h30.a, same as in 3.1.9 where qm7.b
+//       never called u10.e. It is deliberately left unpatched: on a re-signed
+//       build its billing query simply fails and yields NotVerified, which the
+//       entitlement path handles gracefully.
+//   getStoreStateFlow(product) Flow → v30.f(Lx30;)Lfn1;
+//       NOT a StoreState flow despite the name: it reads the raw z54.h map
+//       flow whose stateIn initial value is Integer 0 (StoreViewModel ctor)
+//       and whose emissions are Integer-mapped downstream. Do NOT patch it
+//       with a StoreState value (see UnlockPremiumPatch note).
 //
-// NOTE: qm7.a itself is deliberately NOT patched — its declared return type
-// is the final class Lc20; (a synthetic cold-flow), and a dw4 returned from
-// it would fail ART's return-type assignability check. u10.e returns the
-// Lbw4; interface, which dw4 implements, so the injection below verifies.
+// NOTE: v30.a itself is deliberately NOT patched — its declared return type
+// is the final class Lq30; (a synthetic cold-flow holder), and an ea4/c65
+// returned from it would fail ART's return-type assignability check. h30.a
+// returns the La65; interface, which c65 implements, so the injection below
+// verifies.
 //
-// The method names e/m are obfuscated and may change between releases, but
-// the signatures below are unique inside their classes (verified in 3.1.9).
+// The method name a is obfuscated and may change between releases, but the
+// signature below is unique inside h30 (verified in 3.1.12).
 //
 // ── IsPurchasedFingerprint ─────────────────────────────────────────────────────
 //
-// Targets: u10.getStateFlow-equivalent (source of the premium gate)
-//   Lu10; -> e(Lg20;)Lbw4;
+// Targets: h30.getStateFlow-equivalent (source of the premium gate)
+//   Lh30; -> a(Lx30;)La65;
 //
-// Patching this to emit PurchasedOK unconditionally bypasses the entire
-// Google Play Billing gate for every premium feature: qm7.a (isPurchased,
-// observed by AppMainViewModel / WebViewViewModel / weather repository)
-// maps this exact flow via instanceof a10 → Boolean.
+// Patching this to emit PurchasedOK(purchaseDate) unconditionally bypasses
+// the entire Google Play Billing gate for every premium feature: v30.a
+// (isPurchased, observed by AppMainViewModel / WebViewViewModel / weather
+// repository) maps this exact flow via the pg lambda
+// (check-cast a30 → instanceof y20 → Boolean).
 //
 object IsPurchasedFingerprint : Fingerprint(
-    definingClass = "Lu10;",
-    name = "e",
-    returnType = "Lbw4;",
+    definingClass = "Lh30;",
+    name = "a",
+    returnType = "La65;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    parameters = listOf("Lg20;"),
+    parameters = listOf("Lx30;"),
 )
 
 // ── GetStoreStateFlowFingerprint ───────────────────────────────────────────────
 //
-// Targets: qm7.getStoreStateFlow-equivalent
-//   Lqm7; -> m(Lg20;)Lyk1;
+// Targets: v30.getStoreStateFlow-equivalent
+//   Lv30; -> f(Lx30;)Lfn1;
 //
-// Returns the StoreState flow read directly by StoreViewModel to render the
-// purchase screen UI (showing "Purchased" vs the buy button).
+// Returns the raw flow read directly by StoreViewModel/AppMainViewModel —
+// INTEGER-mapped (stateIn initial value 0x0, see UnlockPremiumPatch). Kept
+// for documentation/verification only; no patch consumes it (removed in
+// v1.3.15 and still removed in v1.5.x).
 //
 object GetStoreStateFlowFingerprint : Fingerprint(
-    definingClass = "Lqm7;",
-    name = "m",
-    returnType = "Lyk1;",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    parameters = listOf("Lg20;"),
+    definingClass = "Lv30;",
+    name = "f",
+    returnType = "Lfn1;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Lx30;"),
 )
 
 // ── PairIP licensecheck fingerprints ──────────────────────────────────────────
@@ -142,9 +163,9 @@ object HandleErrorFingerprint : Fingerprint(
 //
 //   1. MeteoblueApplication.<clinit>            (runs during super <init>)
 //        └─ StartupLauncher.launch()            ← NATIVE VM startup program
-//             └─ VMRunner.invoke("XoZ9BFDBBsAoaRXr", null)
+//             └─ VMRunner.invoke("5lFFSqT7xBxmn8mH", null)  // 3.1.12; name rotates per release
 //                  └─ libpairipcore executeVM() — the 320 KB VM bytecode in
-//                     assets/XoZ9BFDBBsAoaRXr performs the anti-tamper /
+//                     assets/5lFFSqT7xBxmn8mH (3.1.12) performs the anti-tamper /
 //                     license check NATIVELY and pops the Play paywall dialog
 //                     BEFORE any Java license code ever runs.
 //   2. Application.attachBaseContext
@@ -156,11 +177,12 @@ object HandleErrorFingerprint : Fingerprint(
 // defining five hidden lifecycle classes (MeteoblueApplication$c2020060317,
 // MainActivity$c2020060317..320) and wiring the reflective Method fields
 // (YBDTAplBXyGS / AwRqQxiCkQ) that the visible lifecycle stubs dispatch
-// through. That hidden DEX is extracted from the VM asset (embedded at offset
-// 287982, magic-prefixed) and shipped via extendWith; the five stubs are
+// through. That hidden DEX is extracted from the VM asset (after the magic
+// marker 00 49 41 50 02; 15,760 bytes in 3.1.12) and shipped via extendWith;
+// the five stubs are
 // redirected to invoke the hidden implementations DIRECTLY. launch() is then
 // no-op'ed so the native VM (and its native anti-tamper / paywall logic)
-// never runs at startup. The 24 OTHER VM programs (receiver / AsyncTask
+// never runs at startup. The 25 OTHER VM programs (receiver / AsyncTask
 // method bodies, which exist ONLY as VM bytecode) keep running through
 // VMRunner untouched.
 //

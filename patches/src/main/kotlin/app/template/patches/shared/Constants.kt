@@ -616,6 +616,14 @@ val FLIGHTSKY_COMPATIBILITY = Compatibility(
         targets = listOf(AppTarget(version = "1.7.1", versionCode = 23))
     )
 
+val STRATOS_FLYING_COMPATIBILITY = Compatibility(
+        name = "Flying",
+        packageName = "com.stratos.flying",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x171717,
+        targets = listOf(AppTarget(version = "1.0.9", versionCode = 55))
+    )
+
 val FLUD_COMPATIBILITY = Compatibility(
         name = "Flud",
         packageName = "com.delphicoder.flud",
@@ -924,7 +932,7 @@ val METEOBLUE_COMPATIBILITY = Compatibility(
         packageName = "com.meteoblue.droid",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x0077CC,
-        targets = listOf(AppTarget(version = "Cirrus Uncinus 3.1.9", versionCode = 27052))
+        targets = listOf(AppTarget(version = "Cirrus Uncinus 3.1.12", versionCode = 27055))
     )
 
 val MIGRACONNECT_COMPATIBILITY = Compatibility(

@@ -3,13 +3,18 @@ package app.template.patches.meteoblue.billing
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants
+import app.template.patches.shared.clearBody
 import app.template.patches.shared.restorePairIpHolders
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 // meteoblue Weather (com.meteoblue.droid) Cirrus Uncinus 3.1.8+
 //
 // PairIP hardens the app by moving selected method bodies into a custom
 // bytecode VM executed by libpairipcore (native). At cold start the STARTUP
-// VM program (assets/XoZ9BFDBBsAoaRXr, ~320 KB) runs from
+// VM program (assets/5lFFSqT7xBxmn8mH in 3.1.12 — the name rotates between
+// releases, read from StartupLauncher.<clinit>, ~300 KB) runs from
 // android.app.AppComponentFactory.<clinit> → StartupLauncher.launch() →
 // VMRunner.invoke(). Besides anti-tamper / license plumbing it DECODES AND
 // DEFINES five hidden classes that carry the REAL lifecycle bodies:
@@ -31,7 +36,7 @@ import app.template.patches.shared.restorePairIpHolders
 // Strategy (v1.3.14 "Strip PairIP"):
 //
 //   1. extendWith ships the hidden DEX extracted from the startup VM asset
-//      (embedded after the magic marker 00 49 41 50 02; dex 035, 15,260
+//      (embedded after the magic marker 00 49 41 50 02; dex 035, 15,760
 //      bytes, 5 classes). All of its external references resolve against
 //      the main DEX (verified).
 //   2. The five trampolines are redirected to invoke the hidden
@@ -41,7 +46,7 @@ import app.template.patches.shared.restorePairIpHolders
 //      runs the startup program (and its native paywall / integrity logic
 //      never executes).
 //
-// IMPORTANT: the ~24 OTHER VM-wrapped methods (BroadcastReceiver.onReceive,
+// IMPORTANT: the ~25 OTHER VM-wrapped methods (BroadcastReceiver.onReceive,
 // AsyncTask.doInBackground, ...) have real bodies that exist ONLY as VM
 // bytecode inside their own assets. VMRunner therefore stays fully intact —
 // those programs keep executing natively exactly as before. Only the
@@ -61,7 +66,7 @@ val meteoblueStripPairipPatch = bytecodePatch(
     extendWith("meteoblue/pairip-hidden.dex")
 
     execute {
-        // 0. Restore the 1149 String holder values that only the native VM
+        // 0. Restore the 1489 String holder values that only the native VM
         //    used to populate (harvested from the unmodified Play-signed app:
         //    helper app loads the original base.apk + split via a custom
         //    PathClassLoader, runs StartupLauncher.launch() with the original
@@ -122,6 +127,49 @@ val meteoblueStripPairipPatch = bytecodePatch(
             """
                 invoke-static {p0}, Lcom/meteoblue/droid/view/MainActivity${'$'}c2020060320;->onStop(Lcom/meteoblue/droid/view/MainActivity;)V
                 return-void
+            """.trimIndent(),
+        )
+
+        // 3. Skip the widget-migration startService in MainActivity.onCreate.
+        //
+        //    The hidden MainActivity$c2020060317.onCreate calls startService
+        //    on OldWidgetUpdateService whenever SP_LAST_VERSION_NUMBER < 26900
+        //    (widget migration for pre-3.1.x installs). On a cold fresh start
+        //    the uid is still classified "background" at that instant, and
+        //    BackgroundServiceStartNotAllowedException kills the app before
+        //    the UI shows. This reproduces with the UNMODIFIED Play build of
+        //    BOTH 3.1.9 and 3.1.12 on Android 17 (crash-loop on every fresh
+        //    install launched from shell/monkey; the same code path also
+        //    exists in the 3.1.9 release this bundle shipped before).
+        //
+        //    The synthetic wrapper MainActivity.startService$(Context, Intent)
+        //    ComponentName has exactly one caller (the hidden onCreate) and
+        //    its ComponentName result is DISCARDED there, so no-op'ing the
+        //    wrapper simply skips the migration service — safe, because a
+        //    re-signed install cannot carry old widgets or old data anyway.
+        //    Found by signature + body content, not by the rotated R8 name.
+        val startServiceWrapper =
+            mutableClassDefBy("Lcom/meteoblue/droid/view/MainActivity;").methods.first { m ->
+                AccessFlags.STATIC.isSet(m.accessFlags) &&
+                    m.parameterTypes == listOf(
+                        "Landroid/content/Context;",
+                        "Landroid/content/Intent;",
+                    ) &&
+                    m.returnType == "Landroid/content/ComponentName;" &&
+                    m.implementation?.instructions?.any { ins ->
+                        ins is ReferenceInstruction &&
+                            (ins.reference as? MethodReference)?.let { r ->
+                                r.definingClass == "Landroid/content/Context;" &&
+                                    r.name == "startService"
+                            } == true
+                    } == true
+            }
+        startServiceWrapper.clearBody()
+        startServiceWrapper.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return-object v0
             """.trimIndent(),
         )
     }
