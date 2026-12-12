@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T20:09:21",
-  "description": "## [1.5.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.4...v1.5.5) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **meteoblue:** support Cirrus Uncinus 3.1.12 and skip the stock fresh-install crash ([a589643](https://github.com/InfoSecJams/morphe-patches-pc/commit/a589643925f17d1febedd8a6bc36827d7cd0306b))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.5.5/patches-1.5.5.mpp",
+  "created_at": "2026-12-12T20:18:21",
+  "description": "## [1.6.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.5...v1.6.0) (2026-12-12)\n\n### ✨ New Features\n\n* **meteoblue:** add PairIP string-holder harvest dev utility (default off) ([94dd828](https://github.com/InfoSecJams/morphe-patches-pc/commit/94dd828591ea8d74a71d100a72b8eaaedd2874c4))\n* **patches:** remove all patch sets except aviate, meteoblue, pocketcasts, flightsky, flightaware, todayweather, windy and universal ([fcf775e](https://github.com/InfoSecJams/morphe-patches-pc/commit/fcf775e51e47ea728e54e72af833eddcba90b87a))\n* **thescore:** add theScore patch set (from nm-nvan/Neil-Morphe-Patches) ([ae9366c](https://github.com/InfoSecJams/morphe-patches-pc/commit/ae9366cffe0a418dc7ff76a875bcc084fe4f44be))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.0/patches-1.6.0.mpp",
   "signature_download_url": "",
-  "version": "1.5.5"
+  "version": "1.6.0"
 }

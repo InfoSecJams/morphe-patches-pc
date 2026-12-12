@@ -1,3 +1,11 @@
+## [1.6.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.5...v1.6.0) (2026-12-12)
+
+### ✨ New Features
+
+* **meteoblue:** add PairIP string-holder harvest dev utility (default off) ([94dd828](https://github.com/InfoSecJams/morphe-patches-pc/commit/94dd828591ea8d74a71d100a72b8eaaedd2874c4))
+* **patches:** remove all patch sets except aviate, meteoblue, pocketcasts, flightsky, flightaware, todayweather, windy and universal ([fcf775e](https://github.com/InfoSecJams/morphe-patches-pc/commit/fcf775e51e47ea728e54e72af833eddcba90b87a))
+* **thescore:** add theScore patch set (from nm-nvan/Neil-Morphe-Patches) ([ae9366c](https://github.com/InfoSecJams/morphe-patches-pc/commit/ae9366cffe0a418dc7ff76a875bcc084fe4f44be))
+
 ## [1.5.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.4...v1.5.5) (2026-12-11)
 
 ### 🐛 Bug Fixes
