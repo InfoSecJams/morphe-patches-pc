@@ -15,7 +15,7 @@ val flightAwareUnlockAdFreePatch = bytecodePatch(
 
     execute {
         BillingInitFingerprint
-            .match(classDefBy(BillingInitFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 val adFreeStateIndex = implementation!!.instructions.indexOfFirst {
@@ -44,7 +44,7 @@ val flightAwareUnlockAdFreePatch = bytecodePatch(
             }
 
         ProcessPurchasesFingerprint
-            .match(classDefBy(ProcessPurchasesFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 clearBody()
@@ -70,7 +70,7 @@ val flightAwareUnlockAdFreePatch = bytecodePatch(
             }
 
         SettingsPreferenceClickFingerprint
-            .match(classDefBy(SettingsPreferenceClickFingerprint.definingClass!!))
+            .match()
             .method
             .addInstructions(
                 0,
