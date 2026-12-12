@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.1** (`main`) · **26 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.2** (`main`) · **26 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -62,7 +62,7 @@
 
 ## theScore (com.fivemobile.thescore)
 
-**Supported versions:** `26.16.1` `26.15.0` `26.12.0`
+**Supported versions:** `26.17.0` `26.16.1` `26.15.0` `26.12.0`
 
 | Patch | Details |
 |---|---|

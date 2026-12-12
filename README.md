@@ -93,7 +93,7 @@ Bug reports must include:
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.6.1](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.6.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.2](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.6.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ Bug reports must include:
 | 3 | [**Flightsky**](PATCHES.md#flightsky-comliveflighttracker) | 1 | `1.7.1` | [`com.live.flight.tracker`](https://play.google.com/store/apps/details?id=com.live.flight.tracker) |
 | 4 | [**meteoblue Weather**](PATCHES.md#meteoblue-weather-commeteobluedroid) | 6 | `Cirrus Uncinus 3.1.12` | [`com.meteoblue.droid`](https://play.google.com/store/apps/details?id=com.meteoblue.droid) |
 | 5 | [**Pocket Casts**](PATCHES.md#pocket-casts-aucomshiftyjellypocketcasts) | 2 | `8.26.1` | [`au.com.shiftyjelly.pocketcasts`](https://play.google.com/store/apps/details?id=au.com.shiftyjelly.pocketcasts) |
-| 6 | [**theScore**](PATCHES.md#thescore-comfivemobilethescore) | 6 | `26.16.1`, `26.15.0`, `26.12.0` | [`com.fivemobile.thescore`](https://play.google.com/store/apps/details?id=com.fivemobile.thescore) |
+| 6 | [**theScore**](PATCHES.md#thescore-comfivemobilethescore) | 6 | `26.17.0`, `26.16.1`, `26.15.0`, `26.12.0` | [`com.fivemobile.thescore`](https://play.google.com/store/apps/details?id=com.fivemobile.thescore) |
 | 7 | [**Today Weather**](PATCHES.md#today-weather-mobilockdownweather) | 1 | `2.5.0-6` | [`mobi.lockdown.weather`](https://play.google.com/store/apps/details?id=mobi.lockdown.weather) |
 | 8 | [**Windy**](PATCHES.md#windy-comwindytyandroid) | 1 | `51.0.1` | [`com.windyty.android`](https://play.google.com/store/apps/details?id=com.windyty.android) |
 | 9 | [**Universal**](PATCHES.md#universal) | 7 | — | — |

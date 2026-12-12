@@ -1,3 +1,9 @@
+## [1.6.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.1...v1.6.2) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **thescore:** support 26.17.0 ([92d8dcc](https://github.com/InfoSecJams/morphe-patches-pc/commit/92d8dcc027070f4daa2ff1dd2a5d9a5da7930bdb))
+
 ## [1.6.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.0...v1.6.1) (2026-12-12)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "patches": [
     {
       "name": "Disable PairIP license check",
@@ -210,8 +210,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -252,8 +269,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -294,8 +328,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -336,8 +387,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -378,8 +446,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -465,8 +550,25 @@
           "signatures": null,
           "targets": [
             {
+              "version": "26.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 40597,
+                "ARMEABI_V7A": 40597,
+                "X86_64": 40597,
+                "X86": 40597
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.16.1",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 40216,
+                "ARMEABI_V7A": 40216,
+                "X86_64": 40216,
+                "X86": 40216
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null

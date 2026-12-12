@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T20:50:40",
-  "description": "## [1.6.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.0...v1.6.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **thescore:** restore push notifications by spoofing the Firebase cert hash ([f375633](https://github.com/InfoSecJams/morphe-patches-pc/commit/f37563354a40db280e6f16d08054f9bf6c7f5b29))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.1/patches-1.6.1.mpp",
+  "created_at": "2026-12-12T21:18:58",
+  "description": "## [1.6.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.1...v1.6.2) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **thescore:** support 26.17.0 ([92d8dcc](https://github.com/InfoSecJams/morphe-patches-pc/commit/92d8dcc027070f4daa2ff1dd2a5d9a5da7930bdb))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.2/patches-1.6.2.mpp",
   "signature_download_url": "",
-  "version": "1.6.1"
+  "version": "1.6.2"
 }
