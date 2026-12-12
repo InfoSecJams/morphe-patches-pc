@@ -15,8 +15,10 @@ internal val AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE = listOf(
     "Lcom/thescore/repositories/data/EventInfo;",
 )
 
-/** Source file of the ScoreAdWrapper interface every theScore ad (any type) is loaded through. */
-internal const val AD_WRAPPER_SOURCE_FILE = "ScoreAdWrapper.kt"
+/**
+ * ScoreAdWrapper is an interface every theScore ad (any type) is loaded through. Since 26.17.0
+ * it is found by method shape in RemoveAdsPatch instead of by its (removed) source file.
+ */
 
 /**
  * AdResult.AdFailed(code: Integer). Its toString() is "AdFailed(code=…)".
@@ -26,7 +28,6 @@ internal object AdFailedResultToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
     strings = listOf("AdFailed(code="),
-    custom = { _, classDef -> classDef.isFrom("AdsGateway.kt") }
 )
 
 // endregion
@@ -45,7 +46,6 @@ internal object GetSplashAdFingerprint : Fingerprint(
         "location_country",
         "com.thescore.animated_launch_screens",
     ),
-    custom = { _, classDef -> classDef.isFrom("AdStorageGateway.kt") }
 )
 
 // endregion
@@ -61,8 +61,17 @@ internal object ListAdapterSetDataFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/util/List;"),
     custom = { _, classDef ->
-        classDef.isFrom("ListAdapter.kt") &&
-            classDef.superclass == "Landroidx/recyclerview/widget/RecyclerView\$Adapter;"
+        // The shared RecyclerView adapter: subclasses RecyclerView.Adapter, overrides the
+        // (unobfuscated) attach/detach lifecycle methods, and has exactly one public setter
+        // taking a List (this fingerprint's method) plus a List getter.
+        classDef.superclass == "Landroidx/recyclerview/widget/RecyclerView\$Adapter;" &&
+            classDef.methods.any { it.name == "onAttachedToRecyclerView" } &&
+            classDef.methods.any { it.name == "onDetachedFromRecyclerView" } &&
+            classDef.methods.count { method ->
+                AccessFlags.PUBLIC.isSet(method.accessFlags) &&
+                    method.returnType == "V" &&
+                    method.parameterTypes == listOf("Ljava/util/List;")
+            } == 1
     }
 )
 
@@ -135,7 +144,6 @@ internal object InterstitialCanShowFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
     strings = listOf("interstitial_ad_last_shown_timestamp", "interstitial_ad_frequency_cap_ms"),
-    custom = { _, classDef -> classDef.isFrom("InterstitialAdManagerDelegate.kt") }
 )
 
 /**

@@ -8,7 +8,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import app.template.patches.thescore.shared.Constants.COMPATIBILITY_THESCORE
 import app.template.patches.thescore.shared.Constants.EXTENSION_PACKAGE
-import app.template.patches.thescore.shared.isFrom
 import app.template.patches.thescore.shared.sharedExtensionPatch
 
 private const val EXTENSION_CLASS = "$EXTENSION_PACKAGE/patches/HideAdsPatch;"
@@ -40,16 +39,30 @@ val removeAdsPatch = bytecodePatch(
 
         val adFailedType = AdFailedResultToStringFingerprint.originalClassDef.type
 
-        val wrapperInterface = classDefBy { classDef ->
-            classDef.isFrom(AD_WRAPPER_SOURCE_FILE) && AccessFlags.INTERFACE.isSet(classDef.accessFlags)
-        }
-        val loadMethod = wrapperInterface.methods.singleOrNull { method ->
+        // ScoreAdWrapper is the single interface with an abstract load method of this exact shape;
+        // matching on it survives 26.17.0, where Kotlin SourceFile attributes were replaced by
+        // generic R8 map ids.
+        val wrapperInterface = buildList {
+            classDefForEach { classDef ->
+                if (AccessFlags.INTERFACE.isSet(classDef.accessFlags) &&
+                    classDef.methods.any { method ->
+                        AccessFlags.ABSTRACT.isSet(method.accessFlags) &&
+                            method.returnType == "V" &&
+                            method.parameterTypes.size == AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE.size + 2 &&
+                            method.parameterTypes.subList(1, AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE.size + 1)
+                                .map { it.toString() } == AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE
+                    }
+                ) add(classDef)
+            }
+        }.singleOrNull() ?: throw PatchException("ScoreAdWrapper interface not found")
+
+        val loadMethod = wrapperInterface.methods.single { method ->
             AccessFlags.ABSTRACT.isSet(method.accessFlags) &&
                 method.returnType == "V" &&
                 method.parameterTypes.size == AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE.size + 2 &&
                 method.parameterTypes.subList(1, AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE.size + 1)
                     .map { it.toString() } == AD_WRAPPER_LOAD_PARAMETERS_AFTER_AD_TYPE
-        } ?: throw PatchException("ScoreAdWrapper load method not found")
+        }
 
         val loadParameters = loadMethod.parameterTypes.map { it.toString() }
         val callbackType = loadParameters.last()

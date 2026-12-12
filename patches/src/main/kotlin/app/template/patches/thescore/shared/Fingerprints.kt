@@ -23,8 +23,9 @@ internal fun resourceReference(type: ResourceType, name: String) = anyInstructio
 )
 
 /**
- * theScore is obfuscated with R8, but classes keep their Kotlin SourceFile attribute
- * (e.g. "MastheadAdManagerDelegate.kt"). Matching on it is far more stable across
- * app versions than obfuscated class names.
+ * theScore is obfuscated with R8. Up to 26.16.1 classes kept their Kotlin SourceFile attribute
+ * (e.g. "MastheadAdManagerDelegate.kt"), but since 26.17.0 every class carries only a generic
+ * r8-map-id, so fingerprints match structurally (strings, shapes, class hierarchies) instead.
+ * [isFrom] still matches when the attribute is present, i.e. on the older app versions.
  */
 internal fun ClassDef.isFrom(sourceFileName: String) = sourceFile == sourceFileName

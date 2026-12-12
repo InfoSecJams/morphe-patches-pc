@@ -7,7 +7,6 @@ import app.morphe.patcher.resource.ResourceType
 import app.template.patches.thescore.settings.settingsPatch
 import app.template.patches.thescore.shared.Constants.COMPATIBILITY_THESCORE
 import app.template.patches.thescore.shared.Constants.EXTENSION_PACKAGE
-import app.template.patches.thescore.shared.isFrom
 import app.template.patches.thescore.shared.resourceReference
 import app.template.patches.thescore.shared.setExtensionIsPatchIncluded
 
@@ -15,23 +14,23 @@ private const val EXTENSION_CLASS = "$EXTENSION_PACKAGE/patches/LeaguesScreenPat
 
 /**
  * LeaguesMenuTransformer: builds the recent-league chip row (an empty list or a single chips item).
+ * The only method shaped like this that references the RECENT_LEAGUES string.
  */
 internal object RecentLeagueChipsFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Lcom/thescore/repositories/data/meta/LeaguesMeta;", "L"),
     strings = listOf("RECENT_LEAGUES"),
-    custom = { _, classDef -> classDef.isFrom("LeaguesMenuTransformer.kt") }
 )
 
 /**
  * LeaguesMenuTransformer: builds the "Spotlight" header plus one row per spotlight,
- * or an empty list when there are none.
+ * or an empty list when there are none. The only method shaped like this that reads the
+ * spotlight string resource.
  */
 internal object SpotlightSectionFingerprint : Fingerprint(
     returnType = "Ljava/io/Serializable;",
     parameters = listOf("Ljava/util/ArrayList;", "L"),
     filters = listOf(resourceReference(ResourceType.STRING, "spotlight_text_redesign")),
-    custom = { _, classDef -> classDef.isFrom("LeaguesMenuTransformer.kt") }
 )
 
 @Suppress("unused")

@@ -12,7 +12,6 @@ import app.template.patches.thescore.shared.Constants.COMPATIBILITY_THESCORE
 import app.template.patches.thescore.shared.Constants.EXTENSION_PACKAGE
 import app.template.patches.thescore.shared.addInstructionsAtControlFlowLabel
 import app.template.patches.thescore.shared.filterReturnedObjects
-import app.template.patches.thescore.shared.isFrom
 import app.template.patches.thescore.shared.setExtensionIsPatchIncluded
 
 private const val EXTENSION_CLASS = "$EXTENSION_PACKAGE/patches/HeaderTabsPatch;"
@@ -24,7 +23,6 @@ internal object GameTabsFingerprint : Fingerprint(
     returnType = "Ljava/util/List;",
     parameters = listOf("L", "I", "Z"),
     strings = listOf("driver_records"),
-    custom = { _, classDef -> classDef.isFrom("MatchupTabsViewModelDelegate.kt") }
 )
 
 /**
@@ -34,12 +32,13 @@ internal object GameTabsFingerprint : Fingerprint(
 internal object GolfTabsFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     strings = listOf("/golf/leagues/1"),
-    custom = { _, classDef -> classDef.isFrom("MatchupTabsViewModelDelegate.kt") }
 )
 
 /**
  * LeaguePageViewModelDelegate: coroutine that builds the league screen tabs from the league's
- * server-provided sections and emits them.
+ * server-provided sections and emits them. The single (Object, Continuation) → Object call in
+ * it: until 26.16.1 a FlowCollector.emit (interface), since 26.17.0 an obfuscated virtual
+ * emit-once helper.
  */
 internal object LeagueTabsFingerprint : Fingerprint(
     name = "invokeSuspend",
@@ -48,13 +47,11 @@ internal object LeagueTabsFingerprint : Fingerprint(
     filters = listOf(
         string("com.thescore.bracket_tab"),
         methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            name = "emit",
+            opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE),
             parameters = listOf("Ljava/lang/Object;", "L"),
             returnType = "Ljava/lang/Object;",
         ),
     ),
-    custom = { _, classDef -> classDef.isFrom("LeaguePageViewModelDelegate.kt") }
 )
 
 @Suppress("unused")

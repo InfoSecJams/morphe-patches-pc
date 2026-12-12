@@ -7,7 +7,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 /**
  * Inserts code before the instruction at [index], so that branches which jump to that
@@ -71,3 +76,13 @@ internal fun MutableMethod.callBeforeReturnVoid(extensionMethod: String) {
         addInstructionsAtControlFlowLabel(index, "invoke-static/range { p0 .. p0 }, $extensionMethod")
     }
 }
+
+/** True if any instruction of this method references [type] (a class, field or method of it). */
+internal fun Method.referencesType(type: String) = implementation?.instructions?.any { instruction ->
+    when (val reference = (instruction as? ReferenceInstruction)?.reference) {
+        is FieldReference -> reference.definingClass == type
+        is MethodReference -> reference.definingClass == type
+        is TypeReference -> reference.type == type
+        else -> false
+    }
+} ?: false
