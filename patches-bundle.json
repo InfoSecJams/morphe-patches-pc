@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T20:18:21",
-  "description": "## [1.6.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.5...v1.6.0) (2026-12-12)\n\n### ✨ New Features\n\n* **meteoblue:** add PairIP string-holder harvest dev utility (default off) ([94dd828](https://github.com/InfoSecJams/morphe-patches-pc/commit/94dd828591ea8d74a71d100a72b8eaaedd2874c4))\n* **patches:** remove all patch sets except aviate, meteoblue, pocketcasts, flightsky, flightaware, todayweather, windy and universal ([fcf775e](https://github.com/InfoSecJams/morphe-patches-pc/commit/fcf775e51e47ea728e54e72af833eddcba90b87a))\n* **thescore:** add theScore patch set (from nm-nvan/Neil-Morphe-Patches) ([ae9366c](https://github.com/InfoSecJams/morphe-patches-pc/commit/ae9366cffe0a418dc7ff76a875bcc084fe4f44be))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.0/patches-1.6.0.mpp",
+  "created_at": "2026-12-12T20:50:40",
+  "description": "## [1.6.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.0...v1.6.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **thescore:** restore push notifications by spoofing the Firebase cert hash ([f375633](https://github.com/InfoSecJams/morphe-patches-pc/commit/f37563354a40db280e6f16d08054f9bf6c7f5b29))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.1/patches-1.6.1.mpp",
   "signature_download_url": "",
-  "version": "1.6.0"
+  "version": "1.6.1"
 }

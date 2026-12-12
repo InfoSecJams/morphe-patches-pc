@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.0...v1.6.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **thescore:** restore push notifications by spoofing the Firebase cert hash ([f375633](https://github.com/InfoSecJams/morphe-patches-pc/commit/f37563354a40db280e6f16d08054f9bf6c7f5b29))
+
 ## [1.6.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.5.5...v1.6.0) (2026-12-12)
 
 ### ✨ New Features
