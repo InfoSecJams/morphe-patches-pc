@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.3** (`main`) · **26 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.4** (`main`) · **26 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
 ## Aviate (me.highest.aviate)
 
-**Supported versions:** `1.4.2` `1.5.1` `1.6.1 (1)`
+**Supported versions:** `1.4.2` `1.5.1` `1.6.1 (1)` `1.6.4 (2)`
 
 | Patch | Details |
 |---|---|

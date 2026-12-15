@@ -93,11 +93,11 @@ Bug reports must include:
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.6.3](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.6.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.4](https://github.com/InfoSecJams/morphe-patches-pc/releases/tag/v1.6.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Aviate**](PATCHES.md#aviate-mehighestaviate) | 1 | `1.4.2`, `1.5.1`, `1.6.1 (1)` | [`me.highest.aviate`](https://play.google.com/store/apps/details?id=me.highest.aviate) |
+| 1 | [**Aviate**](PATCHES.md#aviate-mehighestaviate) | 1 | `1.4.2`, `1.5.1`, `1.6.1 (1)`, `1.6.4 (2)` | [`me.highest.aviate`](https://play.google.com/store/apps/details?id=me.highest.aviate) |
 | 2 | [**FlightAware**](PATCHES.md#flightaware-comflightawareandroidliveflighttracker) | 1 | `5.16.1` | [`com.flightaware.android.liveFlightTracker`](https://play.google.com/store/apps/details?id=com.flightaware.android.liveFlightTracker) |
 | 3 | [**Flightsky**](PATCHES.md#flightsky-comliveflighttracker) | 1 | `1.7.1` | [`com.live.flight.tracker`](https://play.google.com/store/apps/details?id=com.live.flight.tracker) |
 | 4 | [**meteoblue Weather**](PATCHES.md#meteoblue-weather-commeteobluedroid) | 6 | `Cirrus Uncinus 3.1.12` | [`com.meteoblue.droid`](https://play.google.com/store/apps/details?id=com.meteoblue.droid) |

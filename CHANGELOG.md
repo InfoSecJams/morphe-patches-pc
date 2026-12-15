@@ -1,3 +1,10 @@
+## [1.6.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.3...v1.6.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **aviate:** force state.isPro=true on the 1.6.4 login/refresh path ([95faff2](https://github.com/InfoSecJams/morphe-patches-pc/commit/95faff2ec22ed587a2bac8d665c93faed185c03b)), closes [#18156](https://github.com/InfoSecJams/morphe-patches-pc/issues/18156)
+* **aviate:** support 1.6.4 (versionCode 237) ([af42867](https://github.com/InfoSecJams/morphe-patches-pc/commit/af428676a4359533a05111a08bf21b3b1fd00386)), closes [#8129](https://github.com/InfoSecJams/morphe-patches-pc/issues/8129) [#8130](https://github.com/InfoSecJams/morphe-patches-pc/issues/8130) [#7721](https://github.com/InfoSecJams/morphe-patches-pc/issues/7721) [#7220](https://github.com/InfoSecJams/morphe-patches-pc/issues/7220) [#8120](https://github.com/InfoSecJams/morphe-patches-pc/issues/8120) [#10271](https://github.com/InfoSecJams/morphe-patches-pc/issues/10271) [#10804](https://github.com/InfoSecJams/morphe-patches-pc/issues/10804) [#10817](https://github.com/InfoSecJams/morphe-patches-pc/issues/10817) [#25899](https://github.com/InfoSecJams/morphe-patches-pc/issues/25899) [#25905](https://github.com/InfoSecJams/morphe-patches-pc/issues/25905) [#28276](https://github.com/InfoSecJams/morphe-patches-pc/issues/28276) [#30010](https://github.com/InfoSecJams/morphe-patches-pc/issues/30010) [#29779](https://github.com/InfoSecJams/morphe-patches-pc/issues/29779)
+
 ## [1.6.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.2...v1.6.3) (2026-12-15)
 
 ### 🐛 Bug Fixes
