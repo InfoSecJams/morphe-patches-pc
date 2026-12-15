@@ -159,6 +159,9 @@ private fun aviatePatterns164(): Set<Pair<String, String>> = setOf(
     labsFlagResolveRequested_164,
     labsAuthWipeNoop_164,
     loginApplyIsPro_164,
+    labsHasFeatureFlagTrue_164,
+    labsSwallow4Redirect_164,
+    labsSwallow5Redirect_164,
     labsToggleRefreshSkip_164,
     airportInfoAccessOpen_164
 )

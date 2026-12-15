@@ -173,7 +173,7 @@ val sharedTripCardCompact_164 =
 // padded LoadConstFalse + a kept LoadParam for alignment).
 val labsCanChange_164 =
     "89 03 01 45 02 03 00 31 91 B0 72 02 89 04 02 45 02 03 01 DB 90 D3 62 04 02 45 04 03 02 B4 F5 13 02 04 B0 15 04 45 05 03 03 91 E2 13 04 05 B2 06 05 89 04 03 10 02 04 B2 3E 02 34 04 00 3D 05 48 05 05 04 21 00 3B 06 04 00 3B 04 04 01 5E 04 04 00 93 01 6E 04 06 01 04 45 04 04 05 BB E0 6E 04 05 01 04 45 03 03 06 7A F3 94 01 D1 06 03 01 97 03 1D 02 04 03 76 02 95 01 76 01 96 01 76 01" to
-    "95 00 76 00 89 00 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
+    "95 00 76 00 89 03 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
 
 // ===== Sites N1/N2: manual add-flight date picker past window (fn #9737) =====
 //   startDate = new Date(Date.now() - maxPastDays * 86400000)
@@ -270,6 +270,47 @@ val loginApplyIsPro_164 =
     "45 06 08 10 2A B7 52 04 06 01 45 06 08 11 CA A3" to
     "95 06 10 06 06 7E 52 04 06 01 45 06 08 11 CA A3"
 
+// ===== hasFeatureFlag force-true (context closure) =====
+// The remaining CLIENT-side gate for radar/airport-info/flight-labels:
+// hasFeatureFlag(flag) (#25906 @0x8A19AC, 64B) reads the SERVER-controlled
+// featureFlags set of the entitlement snapshot ('backend.radar' etc. are
+// simply not in it for a free account), and gates like useNearbyRadar do
+//   available = hasFeatureAccess(...) && hasFeatureFlag('backend.radar')
+// With site A (the shared default-context stubs) removed in 1.6.1 because
+// force-enabling every flag switched on experimental wrappers, the wrapper
+// damage is now contained: L1/L2 pin TripCard/SharedTripCard to the compact
+// renderer. Forcing the closure to true turns every hasFeatureFlag gate on.
+val labsHasFeatureFlagTrue_164 =
+    "89 04 01 34 01 01 3B 02 01 00 3B 01 01 01 5E 01 01 0A 93 00 6E 01 02 00 01 45 01 01 00 AA F9 6E 01 01 00 04 B2 1A 01 34 02 00 3B 02 02 00 45 03 02 01 DF DA 44 02 03 02 9F 6E 01 02 03 04 76 01" to
+    "95 00 76 00 96 00 7E 96 00 7E 96 00 7E 89 00 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
+
+// ===== Labs toggle revert fix (driver #30010) =====
+// The server 403s Pro-feature PUTs with 'pro_subscription_required' (seen in
+// the app's own logs), the saga rejects, and the driver's async-generator
+// resume protocol carries a SIGNAL in param1: undefined=fulfilled, 1=rethrow,
+// 2=swallow. Both commit states dispatch on it:
+//   state 4 (plain call):  r3===1 -> rethrow (0x3c9), r3===2 -> SWALLOW
+//     block (0x341: settle(flag,false) @0x3ac = remove the optimistic flag =
+//     the silent revert), else fall through to the commit @0x1d5.
+//   state 5 (confirmDataDeletion call - used for ON toggles): r3===1 ->
+//     rethrow, r3!==2 -> commit @0x1d5, r3===2 -> SWALLOW block (0x136:
+//     settle @0x1a1) - the radar-ON revert path.
+// The commit stores the resumed value into env3[4] and calls
+// applyFeatureFlagState(item.flag, env3[4], ...) which ADDS the flag to the
+// store for truthy values, so redirecting the swallow paths into the commit
+// makes a 403-rejected ON toggle still apply+persist client-side and re-
+// assert the row (flip sticks). Rethrow paths (signal 1) stay untouched.
+// W1: NOP the state-4 swallow jump (14B window anchored by the preceding
+//     rethrow dispatch - the bare 7B occurs twice in the bundle).
+// W2: state-5's r3!==2 -> commit becomes an unconditional JmpLong (7B, unique).
+val labsSwallow4Redirect_164 =
+    "D4 02 02 00 00 03 05 D4 73 01 00 00 03 04" to
+    "D4 02 02 00 00 03 05 7E 7E 7E 7E 7E 7E 7E"
+
+val labsSwallow5Redirect_164 =
+    "D6 A6 00 00 00 03 04" to
+    "AF A6 00 00 00 96 00"
+
 // S-v2 @ generator #30010 (the Labs screen toggle driver) +0x295..+0x2BD:
 // after the commit, the driver re-asserts the requested value into labsItems
 // (CreateClosure #31005 + Call2 - kept), then (stock) loaded the Labs refresh
@@ -306,3 +347,6 @@ val labsToggleRefreshSkip_164 =
 val airportInfoAccessOpen_164 =
     "89 01 01 45 00 01 00 1E F5 45 01 01 01 E4 F7 B0 09 00 90 00 96 88 76 00 91 00 94 19 01 00 B2 07 01 90 00 DC A3 76 00" to
     "89 01 01 45 00 01 00 1E F5 45 01 01 01 E4 F7 AE 09 7E 90 00 96 88 76 00 91 00 94 19 01 00 AE 03 7E 90 00 DC A3 76 00"
+
+
+// DEBUG (local only): canChangeLabsFeature logs (item, newValue, unlocked) and returns true.
