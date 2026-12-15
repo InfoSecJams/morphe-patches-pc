@@ -45,6 +45,8 @@ import app.template.patches.shared.Constants.AVIATE_COMPATIBILITY
  *   v1.1.0-beta.1 (versionCode=202): fn #6791, #7761, #7763, #15987 (current)
  *   v1.6.1 (versionCode=231): fn #8061, #8063, #8064, #17772, #7655, #25275, #6841
  *     — see AviatePremiumPatch_161.kt. Same seven-site structure as 1.5.1;
+ *   v1.6.4 (versionCode=237): same 19-site structure as 1.6.1 — see
+ *     AviatePremiumPatch_164.kt (all string ids / most offsets moved).
  *     isFeatureGated/isGrandfatheredFeature grew to 50 bytes (find-closure call).
  *   v1.4.2 (versionCode=219): fn #16932, #23615, #7483 — see AviatePremiumPatch_142.kt
  *     and INSTRUCTIONS_142.md. The 1.1.0 patterns below DO NOT exist in 1.4.2;
@@ -91,7 +93,8 @@ val aviatePremiumPatch = rawResourcePatch(
         listOf(
             aviatePatterns142(),
             aviatePatterns151(),
-            aviatePatterns161()
+            aviatePatterns161(),
+            aviatePatterns164()
         )
     })
 }
@@ -130,6 +133,32 @@ private fun aviatePatterns161(): Set<Pair<String, String>> = setOf(
     labsFlagResolveRequested_161,
     labsAuthWipeNoop_161,
     labsToggleRefreshSkip_161
+)
+
+// ===== Aviate 1.6.4 (versionCode=237, HBC v98, 11,321,408 bytes) =====
+// Same 19-site structure as 1.6.1; every string id and most offsets moved in
+// the rebuilt bundle. See AviatePremiumPatch_164.kt for the full per-site
+// rationale and the 1.6.1 -> 1.6.4 delta notes.
+private fun aviatePatterns164(): Set<Pair<String, String>> = setOf(
+    isFeatureGated_164,
+    isGrandfatheredFeature_164,
+    isProUser_164,
+    effectiveNativeAccess_164,
+    deriveNativeSubscriptionActive_164,
+    hydrateIsPro_164,
+    hydrateIsGrandfathered_164,
+    hydrateIsEnterprise_164,
+    contextHasFeatureAccess_164,
+    tripCardCompact_164,
+    sharedTripCardCompact_164,
+    labsCanChange_164,
+    manualAddPastWindowA_164,
+    manualAddPastWindowB_164,
+    labsFlagOkAlways_164,
+    labsFlagStatus204_164,
+    labsFlagResolveRequested_164,
+    labsAuthWipeNoop_164,
+    labsToggleRefreshSkip_164
 )
 
 // ===== Aviate 1.4.2 (versionCode=219, HBC v98, instOffset=0x427424) =====
