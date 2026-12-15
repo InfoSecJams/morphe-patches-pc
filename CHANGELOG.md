@@ -1,3 +1,9 @@
+## [1.6.3](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.2...v1.6.3) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **thescore:** hook every reader of the new game screen remote flag ([d98c6f2](https://github.com/InfoSecJams/morphe-patches-pc/commit/d98c6f275c051075af9ea1f8075dd5237bd16f66))
+
 ## [1.6.2](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.1...v1.6.2) (2026-12-12)
 
 ### 🐛 Bug Fixes
