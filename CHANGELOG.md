@@ -1,3 +1,9 @@
+## [1.6.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.5...v1.6.6) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **aviate:** drop the settle-neuters; S-v2 alone fixes the toggle revert ([a2f410c](https://github.com/InfoSecJams/morphe-patches-pc/commit/a2f410cacc6ebffc27b99d46aae952de6361aaab))
+
 ## [1.6.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.4...v1.6.5) (2026-12-15)
 
 ### 🐛 Bug Fixes

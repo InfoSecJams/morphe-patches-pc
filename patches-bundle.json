@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T11:27:49",
-  "description": "## [1.6.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.4...v1.6.5) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **aviate:** make Labs toggles stick and open Airport info on 1.6.4 ([42b2e6c](https://github.com/InfoSecJams/morphe-patches-pc/commit/42b2e6cfc54e55fe7d2aed6a6e9ae629bc597a9b)), closes [#9132](https://github.com/InfoSecJams/morphe-patches-pc/issues/9132)",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.5/patches-1.6.5.mpp",
+  "created_at": "2026-12-15T11:45:21",
+  "description": "## [1.6.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.5...v1.6.6) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **aviate:** drop the settle-neuters; S-v2 alone fixes the toggle revert ([a2f410c](https://github.com/InfoSecJams/morphe-patches-pc/commit/a2f410cacc6ebffc27b99d46aae952de6361aaab))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.6.6/patches-1.6.6.mpp",
   "signature_download_url": "",
-  "version": "1.6.5"
+  "version": "1.6.6"
 }

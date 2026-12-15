@@ -1,1 +1,1 @@
-e973d84b7affe20ec0127963915764e9724564a9870dbd98a95e2980e6c2dd30  patches/build/libs/patches-1.6.5.mpp
+a2bf2c0c6c6f8621a6f1f8423007bf89defe9315a605add47b713a41066e9c64  patches/build/libs/patches-1.6.6.mpp
