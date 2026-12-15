@@ -1,3 +1,9 @@
+## [1.6.5](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.4...v1.6.5) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **aviate:** make Labs toggles stick and open Airport info on 1.6.4 ([42b2e6c](https://github.com/InfoSecJams/morphe-patches-pc/commit/42b2e6cfc54e55fe7d2aed6a6e9ae629bc597a9b)), closes [#9132](https://github.com/InfoSecJams/morphe-patches-pc/issues/9132)
+
 ## [1.6.4](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.3...v1.6.4) (2026-12-15)
 
 ### 🐛 Bug Fixes
