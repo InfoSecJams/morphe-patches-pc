@@ -270,53 +270,23 @@ val loginApplyIsPro_164 =
     "45 06 08 10 2A B7 52 04 06 01 45 06 08 11 CA A3" to
     "95 06 10 06 06 7E 52 04 06 01 45 06 08 11 CA A3"
 
-// ===== Radar-toggle revert fix (Labs screen driver #30010) =====
-// Mechanism (device-verified + fully decoded): an ON toggle runs
-//   state 1: guards + optimistic apply env14[19](flag, TRUE), then awaits
-//            featureFlagsApi.setLabsEnabled(flag, {confirmDataDeletion:true})
-//   state 5: resumes with a SIGNAL register (param1): undefined=fulfilled,
-//            1=rethrow, 2=swallow. On a REJECTION (the 403 throws inside
-//            fetchWrapper.fetch, so the saga rejects) the driver runs a
-//            SWALLOWED-REJECTION block: gen-check, then settle(flag, FALSE)
-//            = env14[19](flag, false) removing the optimistic overlay ->
-//            the row falls back to server truth (OFF) - silent revert.
-//   state 4 (plain call / commit re-entry): stores the resumed value into
-//            env3[4] and commits applyFeatureFlagState(flag, env3[4]).
-// The old S site (yield undefined after the post-commit re-assert) made
-// things WORSE: the undefined yield resumed state 5 with signal=0 ->
-// r3!==2 -> RE-ENTERED THE COMMIT with env3[4]=undefined ->
-// applyFeatureFlagState(flag, undefined) DELETED the flag from the store
-// snapshot and fired the notify, clobbering the optimistic set - that was
-// the v1.5.3-v1.5.5 revert. S-v2 (below) returns DONE after the post-commit
-// re-assert instead of yielding, so the commit re-entry can never happen.
-// Three settle blocks are neutered (Call3 -> 6x AsyncBreakCheck); each
-// pattern is anchored by the block's UNIQUE dispatch-jump Addr32 bytes
-// (the seven settle blocks are otherwise byte-identical clones). The
-// CATCH-path settles (deletion-required dialog / error toast) are kept.
-// GenMismatch first: its span contains the S region in ORIGINAL form, and
-// hermesPatch applies patterns sequentially.
-val labsSettleGenMismatch_164 =
-    "D6 AF 00 00 00 16 15 3B 15 01 03 3B 16 01 04 35 16 16 01 3B 19 16 03 3B 16 15 00 45 18 16 04 10 85 3B 17 15 04 3B 16 15 03 70 16 19 13 18 17 16 37 15 05 16 3B 15 15 05 B0 1D 15 48 15 09 05 12 00 86 16 15 06 10 1E 16 10 1D 08 6B 15 15 02 88 15 16 15 79 15 3B 15 01 04 35 15 15 01 3B 15 15 10 44 15 15 00 14 B0 0C 15 39 01 06 05 AF FB 02 00 00 3B 16 01 03 3B 15 01 04 35 15 15 01 3B 17 15 07 84 16 16 1D 79 6E 16 17 13 16 3B 15 15 12 6C 16 15 13 39 01 07 0A 10 02 05 39 01 08 05 02 15 19 19 00 00 90 02 01 00 52 15 16 00 76 15 39 01 06 14 3B 15 01 04 35 15 15 01 3B 15 15 10 44 15 15 00 14 B2 5C 15 3B 16 01 03 3B 15 01 04 3B 16 16 03 45 16 16 01 32 F4 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 0F 6E 15 17 13 15 44 17 15 02 80 44 15 17 03 92 6C 15 15 17 D5 24 16 15 3B 15 01 03 3B 16 01 04 35 16 16 01 3B 16 16 13 3B 15 15 00 45 15 15 04 10 85 6F 15 16 13 15 12" to
-    "D6 AF 00 00 00 16 15 3B 15 01 03 3B 16 01 04 35 16 16 01 3B 19 16 03 3B 16 15 00 45 18 16 04 10 85 3B 17 15 04 3B 16 15 03 70 16 19 13 18 17 16 37 15 05 16 3B 15 15 05 B0 1D 15 48 15 09 05 12 00 86 16 15 06 10 1E 16 10 1D 08 6B 15 15 02 88 15 16 15 79 15 3B 15 01 04 35 15 15 01 3B 15 15 10 44 15 15 00 14 B0 0C 15 39 01 06 05 AF FB 02 00 00 3B 16 01 03 3B 15 01 04 35 15 15 01 3B 17 15 07 84 16 16 1D 79 6E 16 17 13 16 3B 15 15 12 6C 16 15 13 39 01 07 0A 10 02 05 39 01 08 05 02 15 19 19 00 00 90 02 01 00 52 15 16 00 76 15 39 01 06 14 3B 15 01 04 35 15 15 01 3B 15 15 10 44 15 15 00 14 B2 5C 15 3B 16 01 03 3B 15 01 04 3B 16 16 03 45 16 16 01 32 F4 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 0F 6E 15 17 13 15 44 17 15 02 80 44 15 17 03 92 6C 15 15 17 D5 24 16 15 3B 15 01 03 3B 16 01 04 35 16 16 01 3B 16 16 13 3B 15 15 00 45 15 15 04 10 85 7E 7E 7E 7E 7E 7E"
-
-val labsSettleSwallow5_164 =
-    "6F 15 16 13 15 12 10 02 07 39 01 08 07 02 15 19 19 00 00 68 02 01 00 52 15 00 00 76 15 10 02 07 39 01 08 07 79 00 D4 02 02 00 00 03 05 D4 73 01 00 00 03 04" to
-    "7E 7E 7E 7E 7E 7E 10 02 07 39 01 08 07 02 15 19 19 00 00 68 02 01 00 52 15 00 00 76 15 10 02 07 39 01 08 07 79 00 D4 02 02 00 00 03 05 D4 73 01 00 00 03 04"
-
-val labsSettleSwallow4_164 =
-    "6F 15 16 13 15 12 10 02 07 39 01 08 07 02 15 19 19 00 00 68 02 01 00 52 15 00 00 76 15 10 02 07 39 01 08 07 79 00 3B 16 01 03 3B 15 01 04 3B 17 01 05 10 06 17 39 01 06 05 37 16 06 17 3B 16 16 03 45 16 16 01 32 F4 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 0F 6E 15 17 13 15 44 17 15 02 80 44 15 17 03 92 6C 15 15 17 D6 E4 01 00 00 16 15 3B 16 01 03 3B 15 01 04 3B 16 16 06 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 11 6E 15 17 13 15 45 15 15 07 DB E3 30 15 16 15 B3 C9 00 00 00 15" to
-    "7E 7E 7E 7E 7E 7E 10 02 07 39 01 08 07 02 15 19 19 00 00 68 02 01 00 52 15 00 00 76 15 10 02 07 39 01 08 07 79 00 3B 16 01 03 3B 15 01 04 3B 17 01 05 10 06 17 39 01 06 05 37 16 06 17 3B 16 16 03 45 16 16 01 32 F4 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 0F 6E 15 17 13 15 44 17 15 02 80 44 15 17 03 92 6C 15 15 17 D6 E4 01 00 00 16 15 3B 16 01 03 3B 15 01 04 3B 16 16 06 35 15 15 02 3B 17 15 00 3B 15 15 01 5E 15 15 11 6E 15 17 13 15 45 15 15 07 DB E3 30 15 16 15 B3 C9 00 00 00 15"
-
 // S-v2 @ generator #30010 (the Labs screen toggle driver) +0x295..+0x2BD:
 // after the commit, the driver re-asserts the requested value into labsItems
 // (CreateClosure #31005 + Call2 - kept), then (stock) loaded the Labs refresh
-// callback and YIELDED it. The server re-read returns enabled=false for
-// Pro-gated keys and clobbered labsItems/flagsSet; the old fix (yield
-// undefined) was worse - see the GenMismatch comment above. S-v2: skip the
-// refresh AND turn the yield into a DONE-return (the literal index changes
-// 66192=done:false -> 66152=done:true), so the async driver resolves
-// immediately and nothing can undo the optimistic state. Server truth is
-// re-synced when the Labs screen next mounts. 40-byte pattern, unique.
+// callback and YIELDED it. Two problems with that yield:
+//   - the server re-read (getLabs) returns enabled=false for Pro-gated keys
+//     and clobbered labsItems/flagsSet (the original S-site rationale), and
+//   - replacing the yield value with undefined (the old S fix, v1.5.3-v1.5.5)
+//     resumed state 5 with signal=0 -> the driver RE-ENTERED THE COMMIT with
+//     env3[4]=undefined -> applyFeatureFlagState(flag, undefined) DELETED the
+//     flag from the store snapshot and fired the notify, re-clobbering the
+//     optimistic state. Same visible revert, different mechanism.
+// S-v2: skip the refresh AND turn the yield into a DONE-return (the literal
+// index changes 66192=done:false -> 66152=done:true), so the async driver
+// resolves immediately: no yield, no resume, no commit re-entry. The switch's
+// value comes from labsItems (item.enabled), which the re-assert just set to
+// the requested value, so the toggle sticks. Server truth is re-synced when
+// the Labs screen next mounts. 40-byte pattern, unique.
 val labsToggleRefreshSkip_164 =
     "6E 16 17 13 16 3B 15 15 12 6C 16 15 13 39 01 07 0A 10 02 05 39 01 08 05 02 15 19 19 00 00 90 02 01 00 52 15 16 00 76 15" to
     "6E 16 17 13 16 93 16 96 00 96 00 96 00 39 01 07 0A 10 02 05 39 01 08 05 02 15 19 19 00 00 68 02 01 00 52 15 16 00 76 15"
