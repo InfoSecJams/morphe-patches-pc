@@ -5,7 +5,8 @@
  * Every pattern below was verified to appear EXACTLY ONCE in the 1.6.4 bundle
  * and every replacement is byte-length preserving.
  *
- * Port of AviatePremiumPatch_161.kt (same 19-site structure). 1.6.4 rebuilt the
+ * Port of AviatePremiumPatch_161.kt (same structure) plus one new 1.6.4-only
+ * site (T: login-path isPro force - see below). 1.6.4 rebuilt the
  * JS bundle, so every string id and most function offsets moved; the code
  * skeletons are unchanged. Per-site deltas vs 1.6.1:
  *   - B/C  isFeatureGated / isGrandfatheredFeature: same 50-byte bodies, the
@@ -70,6 +71,10 @@
  *   O1/O2/O3     fn #29779 setLabsEnabled saga -> treat every server response
  *                as a successful 204 AND resolve to the requested value
  *   P  0x8E0F47  fn #28276 auth-generation wipe listener -> no-op
+ *   T  0x7D8EFB  fn #18156 server->state applier: state.isPro = true
+ *                (1.6.4's Labs rows lock Pro switches off raw context isPro,
+ *                which a fresh login sets to false - site K does not cover
+ *                those readers)
  *   S  0x93D8F3  fn #30010 Labs toggle driver post-commit refresh -> skip
  */
 package app.template.patches.aviate.premium
@@ -243,6 +248,27 @@ val labsFlagResolveRequested_164 =
 val labsAuthWipeNoop_164 =
     "34 02 00 3B 04 02 14 44 03 04 00 14 2E 03 03 4A 04 03 00 14 00 3B 03 02 08 94 01 93 00 6E 03 03 00 01 3B 05 02 0D 3D 03 48 04 03 01 27 00 86 06 04 02 10 08 06 6B 04 04 01 88 04 06 04 6E 04 05 00 04 3B 04 02 0F 48 03 03 01 27 00 86 05 03 02 10 08 05 6B 03 03 01 88 03 05 03 6E 03 04 00 03 3B 03 02 11 6E 03 03 00 01 3B 03 02 13 6E 03 03 00 01 3B 03 02 0B 96 01 6E 03 03 00 01 3B 03 02 0A 6E 03 03 00 01 34 03 01 3B 04 03 00 3B 03 03 01 5E 03 03 0F 6E 03 04 00 03 44 03 03 03 80 44 03 03 04 F1 B2 0B 03 3B 02 02 15 6C 02 02 00 76 00" to
     "93 00 76 00 89 02 01 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00 96 00"
+
+// T @ fn #18156 (599 bytes, 2 params) @0x007D8D36 +0x1C5 (abs 0x7D8EFB) - the
+// SubscriptionProvider's server->state applier (login / subscription refresh).
+// 1.6.4's Labs rows lock Pro-gated switches with
+//   locked = item.proOnly && !(subscription.isPro || subscription.isGrandfathered)
+// (LabsScreen #11782 stores that OR into its env slot 5 at +0x106..+0x118),
+// and the profile pill reads the same raw state - site K (context
+// hasFeatureAccess) does NOT cover these readers. After a FRESH login the
+// only writer of that state is this applier: it stores the raw server field
+//   state.isPro = snapshot.activeWhenVerified      (GetById r6 @0x1C5)
+//   state.isGrandfathered = snapshot.grandfathered (GetById r6 @0x1CF)
+// which is false for a free account, so every Labs toggle reverts to a greyed
+// switch + "Upgrade to Pro" until the next app start (site H only covers the
+// startup AsyncStorage hydrate).
+// Fix: force the isPro slot write to true (LoadConstTrue r6; Mov r6,r6;
+// AsyncBreakCheck - same 6-byte shape as sites H/I/J). The grandfathered
+// load and the PutOwnBySlotIdx are kept verbatim; deriveNativeSubscriptionActive
+// (slot 10) is already forced true by site G. 16-byte window verified unique.
+val loginApplyIsPro_164 =
+    "45 06 08 10 2A B7 52 04 06 01 45 06 08 11 CA A3" to
+    "95 06 10 06 06 7E 52 04 06 01 45 06 08 11 CA A3"
 
 // S @ generator #30010 (the Labs screen toggle driver, 2539 bytes @0x0093D65E),
 // post-commit block (S window at +0x295, abs 0x93D8F3 - UNCHANGED byte pattern

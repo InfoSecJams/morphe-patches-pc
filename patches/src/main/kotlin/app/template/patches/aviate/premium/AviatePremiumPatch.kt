@@ -158,6 +158,7 @@ private fun aviatePatterns164(): Set<Pair<String, String>> = setOf(
     labsFlagStatus204_164,
     labsFlagResolveRequested_164,
     labsAuthWipeNoop_164,
+    loginApplyIsPro_164,
     labsToggleRefreshSkip_164
 )
 
