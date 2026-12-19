@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.7.0...v1.8.0) (2026-12-19)
+
+### ✨ New Features
+
+* **dwdwarnapp:** add WarnWetter (de.dwd.warnapp) unlock-full-version patch ([4f97e54](https://github.com/InfoSecJams/morphe-patches-pc/commit/4f97e540c36788cd2ee0fc9ee018d3bb9c957096))
+
 ## [1.7.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.6...v1.7.0) (2026-12-19)
 
 ### 🐛 Bug Fixes

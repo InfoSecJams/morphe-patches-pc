@@ -1,1 +1,1 @@
-efde1cf947b0c6d9323882716268250779bbfb0409fd06e7862881e0bded5015  patches/build/libs/patches-1.7.0.mpp
+07fad2a308034518b2032324023b3b427da3adff58efb450fc04bd394dcfc368  patches/build/libs/patches-1.8.0.mpp

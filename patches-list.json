@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "patches": [
     {
       "name": "Disable PairIP license check",
@@ -979,6 +979,50 @@
               },
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock full version",
+      "description": "Unlocks the WarnWetter 'Vollversion' (extra products, widgets and quadrant push warnings) by making the full-version gate always report unlocked.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.dwd.warnapp",
+          "name": "WarnWetter",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2D4B9B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.2",
+              "versionCodes": {
+                "ARM64_V8A": 5425,
+                "ARMEABI_V7A": 5425,
+                "X86_64": 5425,
+                "X86": 5425
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.5.1",
+              "versionCodes": {
+                "ARM64_V8A": 5515,
+                "ARMEABI_V7A": 5515,
+                "X86_64": 5515,
+                "X86": 5515
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

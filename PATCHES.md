@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0** (`main`) · **26 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.8.0** (`main`) · **27 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -82,6 +82,16 @@
 | Patch | Details |
 |---|---|
 | **Unlock Premium** | Unlocks all premium features. |
+
+---
+
+## WarnWetter (de.dwd.warnapp)
+
+**Supported versions:** `5.4.2` `5.5.1`
+
+| Patch | Details |
+|---|---|
+| **Unlock full version** | Unlocks the WarnWetter 'Vollversion' (extra products, widgets and quadrant push warnings) by making the full-version gate always report unlocked. |
 
 ---
 
