@@ -34,7 +34,7 @@ val hideScorecastBlocksPatch = bytecodePatch(
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         // The block-type enum: the only enum carrying the GAME_NEWS constant name.
-        val blockEnum = getAllClassesWithString("GAME_NEWS")
+        val blockEnum = classDefByStrings("GAME_NEWS")
             .singleOrNull { classDef -> classDef.superclass == "Ljava/lang/Enum;" }
             ?: throw PatchException("Scorecast block enum not found")
 

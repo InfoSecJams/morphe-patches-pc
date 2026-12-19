@@ -52,7 +52,7 @@ val keepClassicGameScreenPatch = bytecodePatch(
         // invoke opcode is not restricted.
         val flagReads = mutableListOf<FlagRead>()
 
-        getAllClassesWithString(NEW_GAME_SCREEN_FLAG).forEach { classDef ->
+        classDefByStrings(NEW_GAME_SCREEN_FLAG).forEach { classDef ->
             mutableClassDefBy(classDef).methods.forEach { method ->
                 val instructions = method.implementation?.instructions?.toList() ?: return@forEach
 

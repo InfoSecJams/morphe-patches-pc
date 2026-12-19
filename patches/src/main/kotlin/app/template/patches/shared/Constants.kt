@@ -3,6 +3,7 @@ package app.template.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
@@ -1243,25 +1244,26 @@ val POCKET_BARD_COMPATIBILITY = Compatibility(
         targets = listOf(AppTarget(version = "3.1.17", versionCode = 236))
     )
 
+// The Wear OS app shares the phone app's package name but ships its own APK
+// (declared via formFactor below), so the manager narrows each patch to its
+// own build: the phone patch is only offered for phone APKs and the wear
+// patch only for wear APKs.
 val POCKET_CASTS_COMPATIBILITY = Compatibility(
         name = "Pocket Casts",
         packageName = "au.com.shiftyjelly.pocketcasts",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF43E37,
-        targets = listOf(AppTarget(version = "8.26.1", versionCode = 9473))
+        formFactor = FormFactor.MOBILE,
+        targets = listOf(AppTarget(version = "8.26.4", versionCode = 9477))
     )
 
-// The Wear OS app shares the phone app's package name but ships its own APK
-// (8.26w, versionCode 109472). Keeping the wear patch on the phone target made
-// it apply to the phone APK as well, where its fake Membership mapper breaks
-// the "Refresh now" data sync — each patch must only be offered for its own
-// APK.
 val POCKET_CASTS_WEAR_COMPATIBILITY = Compatibility(
         name = "Pocket Casts (Wear OS)",
         packageName = "au.com.shiftyjelly.pocketcasts",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF43E37,
-        targets = listOf(AppTarget(version = "8.26.1w", versionCode = 109473))
+        formFactor = FormFactor.WEARABLE,
+        targets = listOf(AppTarget(version = "8.26.4w", versionCode = 109477))
     )
 
 val PODSLINK_COMPATIBILITY = Compatibility(

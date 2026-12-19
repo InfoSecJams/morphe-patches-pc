@@ -12,6 +12,9 @@ import com.google.gson.JsonObject
 import java.io.File
 import java.net.URLClassLoader
 import java.util.jar.Manifest
+import kotlin.reflect.KClass
+import kotlin.reflect.KType
+import kotlin.reflect.KVariance
 
 fun main() {
     val patchFiles = setOf(
@@ -37,17 +40,17 @@ fun main() {
 }
 
 @Suppress("DEPRECATION")
-private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
+private fun generatePatchList(version: String, patches: Set<Patch>) {
     val listJson = File("../patches-list.json")
 
     val patchesMap = patches.sortedBy { it.name }.map { patch ->
         JsonPatch(
-            name = patch.name!!,
+            name = patch.name,
             description = patch.description,
             default = patch.default,
-            dependencies = patch.dependencies.map { it.javaClass.simpleName },
+            category = patch.category,
             // Map each Compatibility to a JsonCompatibility object with full metadata.
-            // Patches with null compatiblePackages are universal (apply to any app).
+            // Patches with an empty compatibility are universal (apply to any app).
             compatiblePackages = patch.compatibility?.map { compat ->
                 JsonCompatibility(
                     packageName = compat.packageName!!,
@@ -57,6 +60,7 @@ private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
                     // Format as #RRGGBB string for readability; null if not set
                     appIconColor = compat.appIconColor?.let { "#%06X".format(it) },
                     signatures = compat.signatures,
+                    formFactor = compat.formFactor?.name,
                     targets = compat.targets.map { target ->
                         JsonCompatibility.Target(
                             version = target.version,
@@ -74,7 +78,7 @@ private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
                     title = option.title,
                     description = option.description,
                     required = option.required,
-                    type = option.type.toString(),
+                    type = option.type.kotlinName(),
                     default = option.default,
                     values = option.values,
                 )
@@ -101,13 +105,32 @@ private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
     listJson.writeText(gson.toJson(jsonObject))
 }
 
+/**
+ * The type with Kotlin class names, such as kotlin.collections.List<kotlin.String>.
+ * [KType.toString] only gives these names when kotlin-reflect is on the classpath.
+ * Without it, it gives Java names with a "(Kotlin reflection is not available)" suffix.
+ */
+private fun KType.kotlinName(): String {
+    val name = (classifier as? KClass<*>)?.qualifiedName ?: classifier.toString()
+    val arguments = if (arguments.isEmpty()) "" else arguments.joinToString(prefix = "<", postfix = ">") {
+        val argumentName = it.type?.kotlinName() ?: return@joinToString "*"
+        when (it.variance) {
+            KVariance.IN -> "in $argumentName"
+            KVariance.OUT -> "out $argumentName"
+            else -> argumentName
+        }
+    }
+    return name + arguments + if (isMarkedNullable) "?" else ""
+}
+
 /** JSON representation of a patch entry in patches-list.json. */
 @Suppress("unused")
 private class JsonPatch(
     val name: String? = null,
     val description: String? = null,
     val default: Boolean = true,
-    val dependencies: List<String>,
+    /** Null when the patch declares no category and is left ungrouped. */
+    val category: String? = null,
     /** Null means the patch is universal and applies to any app. */
     val compatiblePackages: List<JsonCompatibility>? = null,
     val options: List<Option>,
@@ -138,6 +161,8 @@ private class JsonCompatibility(
     val appIconColor: String?,
     /** Valid SHA-256 signatures of the app. */
     val signatures: Set<String>?,
+    /** Device form factor of the app, e.g. MOBILE, WEARABLE. Null means all form factors. */
+    val formFactor: String?,
     val targets: List<Target>,
 ) {
     class Target(

@@ -3,7 +3,7 @@ package app.template.patches.pocketcasts.wear
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// Verified against Pocket Casts Wear OS 8.26.1w (versionCode 109473).
+// Verified against Pocket Casts Wear OS 8.26.4w (versionCode 109477).
 // As of 8.26w the old Membership status enum ("Paid"/"Unsigned"/"Free"/
 // "Unknown") no longer exists — feature gating is done exclusively through
 // Membership.hasFeature() and the SubscriptionStatusResponse -> Membership
