@@ -1796,6 +1796,17 @@ val WARP_COMPATIBILITY = Compatibility(
         targets = listOf(AppTarget(version = "6.38.9", versionCode = 5641))
     )
 
+val WARNWETTER_COMPATIBILITY = Compatibility(
+        name = "WarnWetter",
+        packageName = "de.dwd.warnapp",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x2D4B9B,
+        targets = listOf(
+            AppTarget(version = "5.4.2", versionCode = 5425, minSdk = 26),
+            AppTarget(version = "5.5.1", versionCode = 5515, minSdk = 32)
+        )
+    )
+
 val WAVVE_BOATING_COMPATIBILITY = Compatibility(
         name = "Wavve Boating",
         packageName = "com.wavve.boating.gps",
