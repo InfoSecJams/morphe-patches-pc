@@ -6,6 +6,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.template.patches.shared.Constants.WARNWETTER_COMPATIBILITY
+import app.template.patches.shared.firebase.spoofFirebaseCertHashPatch
 import app.template.patches.shared.returnEarly
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -51,6 +52,15 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 //   - the BillingClient purchase flow (harmless either way — the gate never
 //     becomes true again).
 //
+// Depends on the universal "Fix Firebase after re-signing" patch: WarnWetter
+// uses Firebase Cloud Messaging for its warning push notifications, and on a
+// re-signed APK the Firebase Installations service rejects every FIS auth
+// token request ("Firebase Installations Service is unavailable") because the
+// X-Android-Cert hash no longer matches the DWD certificate — which surfaced
+// as "Push registration failed — Your registration could not be saved on the
+// server". With the original cert hash restored the FCM token is issued again
+// and push registration succeeds.
+//
 // Verified against WarnWetter 5.4.2 (versionCode 5425) and 5.5.1 (5515).
 // ══════════════════════════════════════════════════════════════════════════════
 @Suppress("unused")
@@ -62,6 +72,7 @@ val dwdWarnWetterUnlockFullVersionPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(WARNWETTER_COMPATIBILITY)
+    dependsOn(spoofFirebaseCertHashPatch)
 
     execute {
         unlockFullVersion()
