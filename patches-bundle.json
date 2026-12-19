@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T19:01:01",
-  "description": "## [1.8.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.7.0...v1.8.0) (2026-12-19)\n\n### ✨ New Features\n\n* **dwdwarnapp:** add WarnWetter (de.dwd.warnapp) unlock-full-version patch ([4f97e54](https://github.com/InfoSecJams/morphe-patches-pc/commit/4f97e540c36788cd2ee0fc9ee018d3bb9c957096))",
-  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.8.0/patches-1.8.0.mpp",
+  "created_at": "2026-12-19T19:06:49",
+  "description": "## [1.8.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.8.0...v1.8.1) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **dwdwarnapp:** depend on the Firebase cert-hash fix so push registration works ([afa18f8](https://github.com/InfoSecJams/morphe-patches-pc/commit/afa18f84eea820380c5f2184eb3a5affda6c19c0))",
+  "download_url": "https://github.com/InfoSecJams/morphe-patches-pc/releases/download/v1.8.1/patches-1.8.1.mpp",
   "signature_download_url": "",
-  "version": "1.8.0"
+  "version": "1.8.1"
 }

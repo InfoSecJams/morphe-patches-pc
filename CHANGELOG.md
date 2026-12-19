@@ -1,3 +1,9 @@
+## [1.8.1](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.8.0...v1.8.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **dwdwarnapp:** depend on the Firebase cert-hash fix so push registration works ([afa18f8](https://github.com/InfoSecJams/morphe-patches-pc/commit/afa18f84eea820380c5f2184eb3a5affda6c19c0))
+
 ## [1.8.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.7.0...v1.8.0) (2026-12-19)
 
 ### ✨ New Features
