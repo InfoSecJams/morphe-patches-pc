@@ -1,3 +1,13 @@
+## [1.7.0](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.6...v1.7.0) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **aviate:** add swallow-redirect and hasFeatureFlag sites (UI-layer only) ([c7a17ea](https://github.com/InfoSecJams/morphe-patches-pc/commit/c7a17ea06e94657c19f12cce9b9a87cfcdfca2aa))
+
+### ✨ New Features
+
+* **pocketcasts:** retarget to 8.26.4 / 8.26.4w and split patches by form factor ([109fa96](https://github.com/InfoSecJams/morphe-patches-pc/commit/109fa9601f560296f7e72198887f1336e2d08c20))
+
 ## [1.6.6](https://github.com/InfoSecJams/morphe-patches-pc/compare/v1.6.5...v1.6.6) (2026-12-15)
 
 ### 🐛 Bug Fixes

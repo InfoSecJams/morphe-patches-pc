@@ -1,12 +1,12 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.6",
+  "version": "1.7.0",
   "patches": [
     {
       "name": "Disable PairIP license check",
       "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": null,
       "options": []
     },
@@ -14,7 +14,7 @@
       "name": "Disable Play license check",
       "description": "Removes the PairIP 'Get this app from Play' startup dialog by disabling the whole LicenseClient remediation chain.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -23,6 +23,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -45,9 +46,7 @@
       "name": "Fix Firebase after re-signing",
       "description": "Fixes Firebase services (push notifications, Remote Config, Firebase Auth) that break after Morphe re-signs the app with a different certificate.\n\nApply with Original app certificate patch — no other config needed.",
       "default": false,
-      "dependencies": [
-        "RawResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": null,
       "options": []
     },
@@ -55,10 +54,7 @@
       "name": "GmsCore support (MicroG)",
       "description": "Routes Google Play Services calls through MicroG instead of real GPS.\n\nWorks for: Google apps (YouTube, Maps, News, Photos) and third-party apps using classic Google Sign-In (Android 13 and below).\n\nDoes not work for: Android 14+ Credential Manager sign-in (most modern third-party apps), Play Integrity / SafetyNet checks, or apps with custom auth.\n\nRequires MicroG RE installed. Apply with Original app certificate patch.",
       "default": false,
-      "dependencies": [
-        "RawResourcePatch",
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -102,9 +98,7 @@
       "name": "Harvest PairIP strings (pass-1)",
       "description": "Runs the PairIP VM untouched and reflectively dumps every orphan string holder's value to logcat (tag PAIRIP_STRINGS) — no holder class is modified. Dev utility — disable after harvesting.",
       "default": false,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -113,6 +107,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -135,7 +130,7 @@
       "name": "Harvest: debuggable manifest (pass-1)",
       "description": "Sets android:debuggable=true. Dev utility — NOT used by the current reflective harvest (the VM traps on debuggable); kept for future diagnostics.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -144,6 +139,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -166,7 +162,7 @@
       "name": "Harvest: packaging-only no-op (pass-1)",
       "description": "Touches nothing — exercises only the CLI repackage/sign path. Dev diagnostic: if the VM still crashes with ONLY this enabled, the trigger is packaging, not patch content.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -175,6 +171,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -197,9 +194,7 @@
       "name": "Hide Leagues tab sections",
       "description": "Adds options in Morphe Settings to hide the league chips and the Spotlight section on the Leagues tab.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -208,6 +203,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -256,9 +252,7 @@
       "name": "Hide Scorecast blocks",
       "description": "Adds options in Morphe Settings to hide blocks on a game's Scorecast tab, such as Game News and Odds.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -267,6 +261,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -315,9 +310,7 @@
       "name": "Hide bottom navigation tabs",
       "description": "Adds options in Morphe Settings to hide the News, Scores, Favorites and Bet tabs. Leagues is always shown.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -326,6 +319,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -374,9 +368,7 @@
       "name": "Hide game and league tabs",
       "description": "Adds options in Morphe Settings to hide individual top tabs on game and league screens.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -385,6 +377,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -433,9 +426,7 @@
       "name": "Keep classic game screen",
       "description": "Adds an option in Morphe Settings (on by default) to keep the classic game screen if theScore turns on its redesigned one, so the game tab and Scorecast patches keep working.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -444,6 +435,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -492,7 +484,7 @@
       "name": "Provide Original app certificate",
       "description": "Automatically reads the signing certificate from the APK you are patching — no original app installed or file provided needed. Only fill the options below if you are patching an APK that was already re-signed (e.g. a previously patched build): in that case point to the original APK file, or enter the certificate manually.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -537,9 +529,7 @@
       "name": "Remove ads",
       "description": "Removes ads everywhere: the startup splash, banners and large ads on every screen, sponsor ads, full-screen ads and video ads.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.fivemobile.thescore",
@@ -548,6 +538,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0B3B8C",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "26.17.0",
@@ -596,7 +587,7 @@
       "name": "Spoof Widevine / DRM level",
       "description": "Reports Widevine L1 (hardware DRM) to apps that check DRM level locally.\n\nUseful for apps that refuse to play HD/4K content on L3 devices or after re-signing.\n\nDoes not bypass server-side DRM - Netflix, Disney+ and similar are not affected.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -632,11 +623,7 @@
       "name": "Spoof app signature",
       "description": "Makes the app think its signing certificate is unchanged after Morphe re-signs it.\n\nUseful when an app crashes or shows a tamper warning because it checks its own certificate.\n\nDoes not bypass Play Integrity / SafetyNet hardware attestation.\n\nApply with Original app certificate patch.",
       "default": false,
-      "dependencies": [
-        "ResourcePatch",
-        "RawResourcePatch",
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -654,7 +641,7 @@
       "name": "Spoof install source",
       "description": "Makes the app think it was installed from a specific store (default: Google Play).\n\nUseful when an app blocks features or shows errors because it detects it was not installed from the Play Store.\n\nOnly affects what the app itself sees - does not change the real system install record.",
       "default": false,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": null,
       "options": [
         {
@@ -679,7 +666,7 @@
       "name": "Strip PairIP protection",
       "description": "Skips the PairIP native startup VM program and restores real app initialisation by shipping the VM-encrypted lifecycle classes and redirecting the reflective lifecycle stubs. Required for the app to start on 3.1.8+.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -688,6 +675,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -710,7 +698,7 @@
       "name": "Unlock Ad-Free",
       "description": "Forces FlightAware ad-free subscribed state.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.flightaware.android.liveFlightTracker",
@@ -719,6 +707,7 @@
           "apkFileType": "APK",
           "appIconColor": "#1565C0",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "5.16.1",
@@ -741,7 +730,7 @@
       "name": "Unlock Patron",
       "description": "Unlocks Pocket Casts Patron yearly feature checks.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "au.com.shiftyjelly.pocketcasts",
@@ -750,14 +739,15 @@
           "apkFileType": "APKS",
           "appIconColor": "#F43E37",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.26.1",
+              "version": "8.26.4",
               "versionCodes": {
-                "ARM64_V8A": 9473,
-                "ARMEABI_V7A": 9473,
-                "X86_64": 9473,
-                "X86": 9473
+                "ARM64_V8A": 9477,
+                "ARMEABI_V7A": 9477,
+                "X86_64": 9477,
+                "X86": 9477
               },
               "isExperimental": false,
               "minSdk": null,
@@ -772,7 +762,7 @@
       "name": "Unlock Patron (Wear OS)",
       "description": "Unlocks Pocket Casts Patron yearly feature checks for Wear OS.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "au.com.shiftyjelly.pocketcasts",
@@ -781,14 +771,15 @@
           "apkFileType": "APKS",
           "appIconColor": "#F43E37",
           "signatures": null,
+          "formFactor": "WEARABLE",
           "targets": [
             {
-              "version": "8.26.1w",
+              "version": "8.26.4w",
               "versionCodes": {
-                "ARM64_V8A": 109473,
-                "ARMEABI_V7A": 109473,
-                "X86_64": 109473,
-                "X86": 109473
+                "ARM64_V8A": 109477,
+                "ARMEABI_V7A": 109477,
+                "X86_64": 109477,
+                "X86": 109477
               },
               "isExperimental": false,
               "minSdk": null,
@@ -803,9 +794,7 @@
       "name": "Unlock Premium",
       "description": "Unlocks premium features in app.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.live.flight.tracker",
@@ -814,6 +803,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#1565C0",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "1.7.1",
@@ -836,10 +826,7 @@
       "name": "Unlock Premium",
       "description": "Unlocks all meteoblue Weather premium features by making the billing repository always report an active purchase.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "BytecodePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.meteoblue.droid",
@@ -848,6 +835,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#0077CC",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "Cirrus Uncinus 3.1.12",
@@ -870,9 +858,7 @@
       "name": "Unlock Premium",
       "description": "Unlocks all premium features.",
       "default": true,
-      "dependencies": [
-        "ResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "mobi.lockdown.weather",
@@ -881,6 +867,7 @@
           "apkFileType": "XAPK",
           "appIconColor": "#2196F3",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "2.5.0-6",
@@ -903,7 +890,7 @@
       "name": "Unlock Premium",
       "description": "Unlocks Windy Pro features by patching the versioned JS bundle. Sets subscription store default to 'premium' (P1), forces gr=true (P2) and hasAny()=true (P3) at module load. Prevents cu() from clearing the subscription store (P4) and flips its body class call from remove to add (P5), ensuring the 'subs-premium' CSS class persists on <body> even when the server reports no active subscription. Unlocks higher tile zoom, 1-hour forecast steps, premium minifest API params, the premium calendar view, and all premium UI.",
       "default": true,
-      "dependencies": [],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.windyty.android",
@@ -912,6 +899,7 @@
           "apkFileType": "APKM",
           "appIconColor": "#0FA0EB",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "51.0.1",
@@ -934,10 +922,7 @@
       "name": "Unlock Pro",
       "description": "Unlocks Aviate Pro and Lifetime Pro by patching the Hermes JS subscription gate.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch"
-      ],
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "me.highest.aviate",
@@ -946,6 +931,7 @@
           "apkFileType": "APKS",
           "appIconColor": "#1A73E8",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "1.4.2",
